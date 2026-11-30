@@ -42,6 +42,7 @@ function renderExperience(){
  const events=day.events.filter(e=>!e.inherited&&!/住宿據點$/.test(e.title));
  const next=events.find(e=>(familyMode||!localState.checks[e.id])&&(!isToday||timeMinutes(e.time)>=japanMinutes()));
  $('next-stop').innerHTML=viewMode==='today'?`<div class="next-card"><span class="badge">下一站 · 行程計畫時間</span><h3>${next?h(next.time+' '+next.title):'今天的計畫已到尾聲'}</h3><p>${h(day.guide.text)}</p><p class="small">班次請以鐵路官網為準。</p><div class="source-links">${day.guide.sources.map(k=>SOURCES[k]?ext(SOURCES[k].url,SOURCES[k].name+' ↗'):'').join('')}</div></div>`:'';
+ renderFieldGuide(day);
  $('share-day').hidden=viewMode==='journal';
  document.querySelector('.travel-support').open=viewMode==='today';
  document.querySelector('[data-section="trip"] .nav-label').textContent=viewMode==='today'?'Today 今天':'每日行程';
@@ -76,6 +77,7 @@ function optionalEventHtml(day){
 }
 eventHtml=function(e,day){
  let html=baseEventHtml(e,day);
+ if(fieldRecord(e))html=html.replace('</li>', '<details><summary>當日查核與備案</summary>'+fieldInfo(e)+'</details></li>');
  if(!isPlaceEvent(e))return html;
  const venues=(e.venueIds||[]).map(id=>TRIP.venues.find(v=>v.id===id)).filter(Boolean);
  const seniorStops=(TRIP.seniorStops||[]).filter(stop=>stop.eventId===e.id);

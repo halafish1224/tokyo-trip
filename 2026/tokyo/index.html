@@ -153,7 +153,16 @@ body[data-journey="solo"] .hero-art svg g[fill="#9a303a"] { fill: var(--journey-
 <meta property="og:image" content="https://travel.itigre.com/2026/tokyo/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://travel.itigre.com/2026/tokyo/images/share.jpg">
 <link rel="icon" href="images/icon-192.png" type="image/png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="images/icon-192.png">
-<link rel="stylesheet" href="experience.css"><link rel="stylesheet" href="picturebook.css"><link rel="stylesheet" href="date-bus.css"><link rel="preload" href="fonts/Huninn-Regular.woff2" as="font" type="font/woff2" crossorigin></head>
+<link rel="stylesheet" href="experience.css"><link rel="stylesheet" href="picturebook.css"><link rel="stylesheet" href="date-bus.css"><link rel="preload" href="fonts/Huninn-Regular.woff2" as="font" type="font/woff2" crossorigin><style>
+#field-guide{padding:1rem 0;border-top:1px solid var(--line);margin:1rem 0;min-width:0}
+#field-guide label{display:grid;gap:.3rem;font-weight:700}
+#field-guide select{width:100%;min-width:0;max-width:100%;font:inherit;padding:.5rem;color:var(--ink);background:white;border:1px solid var(--muted);border-radius:.4rem}
+#field-guide details{margin:.7rem 0}#field-guide summary{cursor:pointer;padding:.6rem 0}
+#field-guide h4{margin:1rem 0 .4rem}#field-guide p{margin:.5rem 0}
+.field-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.field-links .btn[aria-pressed=true]{background:var(--ink);color:white}
+</style>
+</head>
 <body data-journey="all">
 <a href="no-chew-food.html" style="display:block;text-align:center;padding:9px;background:#e8eee8;color:#193a43;font-weight:700">東京 12/19–12/26｜無咀嚼飲食與沿途地點（15 選）</a>
 <a class="skip" href="#main">跳至行程</a>
@@ -166,7 +175,7 @@ body[data-journey="solo"] .hero-art svg g[fill="#9a303a"] { fill: var(--journey-
   <section id="flight-overview" class="home-overview" aria-labelledby="flights-heading"><div class="section-title"><h2 id="flights-heading">航班計畫</h2><span class="badge badge-note">班次待核對</span></div><p class="small">以下取自目前行程表；實際日期、班次與航廈請以電子機票確認。</p><div id="flight-cards" class="flight-grid"></div></section>
   <div class="trip-strip"><div class="trip-numbers"><div><strong>14</strong><span>天的旅程</span></div><div><strong>06</strong><span>天獨旅</span></div><button type="button" class="btn btn-red" data-phase="family"><strong>08</strong> 天家族篇 →</button></div><div class="source-line" id="sync-status" role="status">行程資料載入中…</div></div>
   <div id="storage-warning" hidden role="status"></div>
-  <main id="main"><section class="experience panel" aria-label="旅行模式"><div class="experience-heading"><div><p class="eyebrow">TOKYO · DECEMBER 2026</p><h2 id="experience-title">出發前，先把重要的確認好。</h2></div><span id="experience-clock"></span></div><div class="mode-switch" role="group" aria-label="切換旅行情境"><button class="btn" data-mode="plan">出發前</button><button class="btn" data-mode="today">Today 今天</button><button class="btn" data-mode="journal">旅途紀錄</button></div><p id="experience-status" role="status"></p><div id="next-stop"></div><div class="experience-actions"><button class="btn btn-primary" id="share-day">分享這一天</button><button class="btn" id="offline-save">儲存離線手冊</button><span id="offline-status" role="status">首次開啟需有網路</span></div></section><section id="overview" aria-label="14日總覽"></section><section id="journal-view" hidden aria-label="實際旅途紀錄"></section>
+  <main id="main"><section class="experience panel" aria-label="旅行模式"><div class="experience-heading"><div><p class="eyebrow">TOKYO · DECEMBER 2026</p><h2 id="experience-title">出發前，先把重要的確認好。</h2></div><span id="experience-clock"></span></div><div class="mode-switch" role="group" aria-label="切換旅行情境"><button class="btn" data-mode="plan">出發前</button><button class="btn" data-mode="today">Today 今天</button><button class="btn" data-mode="journal">旅途紀錄</button></div><p id="experience-status" role="status"></p><section id="field-guide" aria-label="家族旅行行動指南"></section><div id="next-stop"></div><div class="experience-actions"><button class="btn btn-primary" id="share-day">分享這一天</button><button class="btn" id="offline-save">儲存離線手冊</button><span id="offline-status" role="status">首次開啟需有網路</span></div></section><section id="overview" aria-label="14日總覽"></section><section id="journal-view" hidden aria-label="實際旅途紀錄"></section>
     <section id="sec-trip" class="section active" aria-label="每日行程">
       <div style="margin-bottom:16px"><a class="btn btn-small" href="#map-notes-guide" data-open-section="theme">📝 我的地圖筆記</a></div><div class="phase-shortcuts" role="group" aria-label="選擇旅程篇章"><button type="button" class="btn" data-phase="family" aria-pressed="true">👨‍👩‍👧‍👦 08 天家族篇 · 12/19–26</button><button type="button" class="btn" data-phase="solo" aria-pressed="false">06 天獨旅篇</button><button type="button" class="btn" data-phase="all" aria-pressed="false">全部 14 天</button></div><div class="workspace">
         <aside class="day-sidebar"><label class="day-picker-label" for="day-picker">選一天，出發吧</label><select id="day-picker" class="day-picker" aria-label="開啟日期選單，選擇旅行日"></select><nav id="day-nav" class="day-nav" aria-label="14 天日期索引"></nav></aside>
