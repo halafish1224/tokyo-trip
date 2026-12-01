@@ -186,7 +186,7 @@ function eventHtml(e,day){
 const DAY_COVERS=TRIP.covers;
 function meaningfulEvents(day){return day.events.filter(e=>!e.inherited&&!/(?:東橫INN|住宿據點)/.test(e.title));}
 function dailyFeature(day){
- if(day.number<=6)return {...DAY_COVERS.find(c=>c.date===day.date),title:day.guide.title,retired:true};
+ if(day.number<=6||day.field?.quick)return {...DAY_COVERS.find(c=>c.date===day.date),title:day.guide.title,retired:true};
  const cover=DAY_COVERS.find(c=>c.date===day.date),titles=meaningfulEvents(day).map(e=>noteKey(e.title)).join(' ');
  if(cover)return cover;
  const backdrop=DAY_COVERS[day.number<=6?2:6];
@@ -208,7 +208,7 @@ function dayRouteMapHtml(day){
  return `<figure class="day-route-map"><h3>今天怎麼走</h3><a href="${image}" target="_blank" rel="noopener noreferrer" aria-label="${h(day.date.slice(5))} 路線圖另開分頁放大"><img src="${image}" alt="${h(map.caption)} 北朝上，附比例尺。連線為移動示意，待確認位置不標為確定行程。" width="1100" height="${map.height}" loading="lazy"></a><figcaption>${h(map.caption)}<br><a href="${image}" target="_blank" rel="noopener noreferrer" class="btn btn-small">點開放大路線圖 ↗</a></figcaption><p class="route-map-warning">${h(map.warning)}</p><details><summary>地圖來源與比例</summary><p>北朝上，位置依近似座標配置；主圖與放大框各有比例尺。線條為區域移動示意，實際走法請查各站交通路線。待確認分店、活動會場與回程車站，不代替你選定。</p><p>比對日期：2026/10/08。<a href="images/routes/${map.file}-sources.json" target="_blank" rel="noopener noreferrer">查看地圖依據</a></p></details></figure>`;
 }
 
-function dayCoverHtml(day){const cover=dailyFeature(day);if(cover.retired)return '';return `<figure class="day-cover"><div class="day-cover-frame"><img src="${h(cover.image)}" alt="${h(cover.caption)}" width="${cover.width}" height="${cover.height}" loading="${day.id===activeDay?'eager':'lazy'}" decoding="async" referrerpolicy="no-referrer" style="object-position:${h(cover.position)}"><span class="photo-unavailable" hidden>照片暫時無法載入</span></div><figcaption>${h(cover.caption)}</figcaption></figure>`;}
+
 function renderPhotoCredits(){$('photo-credits').innerHTML=buildDays().map(day=>{const c=dailyFeature(day);return `<li>${h(day.date.slice(5).replace('-','/'))} · ${h(c.author)} — ${ext(c.source,c.file+' ↗')} · ${ext(c.licenseUrl,c.license+' ↗')}</li>`;}).join('');}
 document.addEventListener('error',event=>{if(event.target.matches?.('.day-cover img')){event.target.hidden=true;event.target.style.display='none';event.target.nextElementSibling.hidden=false;}},true);
 function dailyTitle(day){
@@ -249,7 +249,7 @@ function renderApp(){
  $('result-summary').textContent=`${filter==='family'?'家族篇':filter==='solo'?'獨旅篇':'完整旅程'} · ${days.length} 天`;renderPhotoCredits();
  $('itinerary-list').innerHTML=days.length?days.map(day=>{
   const open=allExpanded||day.id===activeDay;
-  return `<article class="accordion-item" id="${day.id}" data-date="${day.date}" data-journey="${day.number<=6?'solo':'family'}"><h2 class="accordion-header" id="heading-${day.id}"><button type="button" class="accordion-button${open?'':' collapsed'}" data-bs-toggle="collapse" data-bs-target="#collapse-${day.id}" aria-expanded="${open}" aria-controls="collapse-${day.id}"><span class="day-heading"><span class="day-date-line">${dateStampHtml(day.date)}</span><strong>${h(dailyFeature(day).title).replace('：','：<br>')}</strong></span></button></h2><div class="accordion-collapse collapse${open?' show':''}" id="collapse-${day.id}" role="region" aria-labelledby="heading-${day.id}"><div class="accordion-body">${fieldGuide(day)}${currentRouteHtml(day)}${dayCoverHtml(day)}${dayRouteMapHtml(day)}<ol class="timeline">${day.events.map(e=>eventHtml(e,day)).join('')}</ol>${optionalEventHtml(day)}${foodSection(day)}<details class="day-options"><summary>這天的其他選項</summary><button type="button" class="btn btn-small btn-quiet" data-add-day="${day.id}">+ 這天加一站</button></details></div></div></article>`;
+  return `<article class="accordion-item" id="${day.id}" data-date="${day.date}" data-journey="${day.number<=6?'solo':'family'}"><h2 class="accordion-header" id="heading-${day.id}"><button type="button" class="accordion-button${open?'':' collapsed'}" data-bs-toggle="collapse" data-bs-target="#collapse-${day.id}" aria-expanded="${open}" aria-controls="collapse-${day.id}"><span class="day-heading"><span class="day-date-line">${dateStampHtml(day.date)}</span><strong>${h(dailyFeature(day).title).replace('：','：<br>')}</strong></span></button></h2><div class="accordion-collapse collapse${open?' show':''}" id="collapse-${day.id}" role="region" aria-labelledby="heading-${day.id}"><div class="accordion-body">${fieldGuide(day)}${day.field?.quick ? '' : currentRouteHtml(day)}<ol class="timeline">${day.events.map(e=>eventHtml(e,day)).join('')}</ol>${optionalEventHtml(day)}${foodSection(day)}<details class="day-options"><summary>這天的其他選項</summary><button type="button" class="btn btn-small btn-quiet" data-add-day="${day.id}">+ 這天加一站</button></details></div></div></article>`;
  }).join(''):'<div class="empty">沒有符合的日期。清除關鍵字或切換「全部 14 天」即可查看完整行程。</div>';
  $('check-count').textContent=`${Object.keys(localState.checks).length} 個景點已打卡`;
  $('sync-status').textContent=navigator.onLine?'行程已載入 · 可儲存離線':'離線 · 使用已保存行程';
@@ -342,10 +342,16 @@ function fieldGuide(day) {
  const home = day.number <= 6 ? '東横INN湘南鎌倉藤沢駅北口' : '東横INN東京駅新大橋前';
  const legs = info.stops.map((name, i) => '<li>' + ext(route(name, i ? info.modes[i-1] : 'transit', info.stops[i-1]), (i ? (info.modes[i-1] === 'walking' ? '步行到 ' : '搭車到 ') : '前往 ') + name) + '</li>').join('');
  const nearby = (info.near || []).map(([grade, name, text, key]) => '<li><strong>'+ h(grade)+' · '+ext(map(name),name)+'</strong> '+h(text)+(SOURCES[key]?' '+ext(SOURCES[key].url,'來源'):'')+'</li>').join('');
+ if (info.quick) {
+  const q = info.quick;
+  const row = (label, value) => '<dt>' + h(label) + '</dt><dd>' + h(value) + '</dd>';
+  const links = ext(route(q.destination,'transit'),'導航至重點地點') + (info.noReturn ? '' : ' · ' + ext(route(home,'transit'),'回浜町飯店'));
+  return '<section class="field-guide family-brief" aria-label="家族行程重點"><dl>' + row('先去哪裡',q.start) + row('記住時間',q.meet) + row('休息與縮程',q.rest) + '</dl><p>' + links + '</p><details><summary>逐段導航（' + info.stops.length + ' 站）</summary><ol>'+legs+'</ol></details><details><summary>前晚確認與體力提醒</summary><p>'+h(info.short)+'</p><p>'+h(day.guide.note)+'</p><p>日出／日落 '+h(info.sun)+' · '+ext(info.almanac,'國立天文台')+' · '+ext('https://www.jma.go.jp/bosai/forecast/','氣象廳預報')+'</p></details></section>';
+ }
  return '<section class="field-guide"><strong>'+h(day.guide.route)+'</strong><p>'+h(info.prep)+'</p><details><summary>前一晚 · 日照與行前確認</summary><p>日出／日落 '+h(info.sun)+' '+ext(info.almanac,'國立天文台')+'</p><p>'+h(day.guide.note)+'</p><p>冬季備防風外層、充電與交通卡。降雨、陣風及體感前晚再查。 '+ext('https://www.jma.go.jp/bosai/forecast/','氣象廳預報')+'</p></details><details open><summary>當天 · 體力、雨天與精簡走法</summary><p>'+h(info.short)+'</p></details>'+(info.ticket?'<details open><summary>夜景套票與購買</summary><p>'+h(info.ticket)+'</p>'+ext(SOURCES.emot.url,'EMot 選票')+' · '+ext(SOURCES.enoticket.url,'票價對照')+' · '+ext(SOURCES.enolight.url,'點燈公告')+'</details>':'')+'<details><summary>逐段導航 · '+info.stops.length+' 個地點</summary><ol>'+legs+'</ol></details>'+(nearby?'<details><summary>自由探索 · 分級景點</summary><ul>'+nearby+'</ul></details>':'')+(!info.noReturn?ext(route(home,'transit'),'從目前位置回飯店'):'')+'<small> 整理 2026/12/01 · 步行估時請用當下路線確認</small></section>';
 }
 
-function currentRouteHtml(day){return (meaningfulEvents(day).length?`<div class="day-highlights"><strong>今日亮點</strong>${h(dailyTitle(day))}</div>`:'<p class="day-note">行程待補，今天自由安排。</p>')+dayBudgetHtml(day);}
+function currentRouteHtml(day){return (meaningfulEvents(day).length?`<div class="day-highlights"><strong>今日亮點</strong>${h(dailyTitle(day))}</div>`:'<p class="day-note">行程待補，今天自由安排。</p>');}
 function usefulInfoHtml(event){return '';}
 function updateNavigationMetrics() {
  const root=document.documentElement;
