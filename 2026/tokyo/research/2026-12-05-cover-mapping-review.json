@@ -1,0 +1,34 @@
+{
+  "checked": "2026-12-05",
+  "status": "pending_owner_review",
+  "sourceBlob": "1d6e23435bc0b4cf8451f53b4cb928a7a7ddf5fc",
+  "reason": "12/1獨旅行程換日後，covers來源與圖片檔仍沿用舊順序。",
+  "mapping": [
+    {
+      "date": "2026-12-14",
+      "route": "大船",
+      "currentImage": "images/covers/1214.webp",
+      "currentSubject": "江之島",
+      "desiredExistingSource": "images/covers/1215.webp",
+      "desiredSubject": "大船觀音"
+    },
+    {
+      "date": "2026-12-15",
+      "route": "小田原",
+      "currentImage": "images/covers/1215.webp",
+      "currentSubject": "大船觀音",
+      "desiredExistingSource": "images/covers/1216.webp",
+      "desiredSubject": "小田原城"
+    },
+    {
+      "date": "2026-12-16",
+      "route": "江之島",
+      "currentImage": "images/covers/1216.webp",
+      "currentSubject": "小田原城",
+      "desiredExistingSource": "images/covers/1214.webp",
+      "desiredSubject": "江之島"
+    }
+  ],
+  "implementation": "審核後同時輪替三張日期檔案的影像內容與covers來源、圖說、授權及keys。保留各日日期檔名；檢查插畫替代顯示、離線快取與既有編譯。此記錄未改寫trip.json或實體圖片。",
+  "validation": "對照現行days、covers.image、caption及keys，三日對應均錯位。其他日期不在本候選範圍。"
+}
