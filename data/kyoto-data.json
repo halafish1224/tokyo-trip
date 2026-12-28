@@ -1,0 +1,652 @@
+{
+  "meta": {
+    "title": "2027 京都冬日旅行手帳",
+    "subtitle": "6 天獨旅 × 8 天家庭｜14 天京都深度慢遊",
+    "updated_at": "2026-12-28T07:05:00.000Z",
+    "updated_at_display": "2026-12-28 15:05 (UTC+8)",
+    "total_days": 14,
+    "solo_days": 6,
+    "family_days": 8,
+    "base_hotel": {
+      "name": "京都二條城南",
+      "area": "洛中",
+      "note": "近地鐵二條城前站／烏丸御池站，往返東西線與烏丸線皆便利"
+    }
+  },
+  "spots": [
+    {
+      "id": "KYO-001",
+      "phase": "Both",
+      "area": "洛中",
+      "category": "寺社景點",
+      "name": "元離宮二條城",
+      "booking_req": "免預約",
+      "dec_notice": "12/26–12/31 年末休城，二之丸御殿 12 月週二可能休館，務必出發前再確認官網。",
+      "maps_url": "https://maps.google.com/?q=Nijo+Castle+Kyoto",
+      "source_url": "https://nijo-jocastle.city.kyoto.lg.jp/",
+      "status": "已排入",
+      "notes": "基地住宿步行可達，早晨 8:45 開門第一批入場最清幽。"
+    },
+    {
+      "id": "KYO-002",
+      "phase": "Solo",
+      "area": "洛西・嵐山",
+      "category": "寺社景點",
+      "name": "西芳寺（苔寺）",
+      "booking_req": "需預約",
+      "dec_notice": "12 月中旬起可能進入冬季休業或縮短參拜時段，需於官網提前 1–2 個月線上預約。",
+      "maps_url": "https://maps.google.com/?q=Saihoji+Temple+Kyoto",
+      "source_url": "https://saihoji-kokedera.com/",
+      "status": "已排入",
+      "notes": "獨旅必訪靜謐寫經與苔庭體驗，入園費較高且嚴格限時入場。"
+    },
+    {
+      "id": "KYO-003",
+      "phase": "Solo",
+      "area": "洛西・嵐山",
+      "category": "寺社景點",
+      "name": "桂離宮",
+      "booking_req": "需預約",
+      "dec_notice": "12/28–1/4 年末年始休宮；宮內廳官網於前月 1 日開放預約，建議定鬧鐘搶票。",
+      "maps_url": "https://maps.google.com/?q=Katsura+Imperial+Villa+Kyoto",
+      "source_url": "https://sankan.kunaicho.go.jp/",
+      "status": "已排入",
+      "notes": "日本庭園建築巔峰，需攜帶護照正本核對入場。"
+    },
+    {
+      "id": "KYO-004",
+      "phase": "Solo",
+      "area": "洛北",
+      "category": "寺社景點",
+      "name": "大原三千院",
+      "booking_req": "免預約",
+      "dec_notice": "12 月山區氣溫低於市區 3–5°C，有機會遇見初雪，請備防滑鞋與暖暖包。",
+      "maps_url": "https://maps.google.com/?q=Sanzen-in+Temple+Ohara+Kyoto",
+      "source_url": "http://www.sanzenin.or.jp/",
+      "status": "已排入",
+      "notes": "地鐵國際會館站轉京都巴士 19 號，順道品嚐紫蘇茶與柴漬。"
+    },
+    {
+      "id": "KYO-005",
+      "phase": "Solo",
+      "area": "洛中",
+      "category": "咖啡甜點",
+      "name": "六曜社珈琲店（地下店）",
+      "booking_req": "免預約",
+      "dec_notice": "12/31–1/2 可能年末公休，下午時段甜甜圈常提早售完。",
+      "maps_url": "https://maps.google.com/?q=Rokuyosha+Coffee+Kyoto",
+      "source_url": "",
+      "status": "已排入",
+      "notes": "京都老派自家烘焙喫茶名店，獨旅夜晚來杯深焙手沖配現炸甜甜圈。"
+    },
+    {
+      "id": "KYO-006",
+      "phase": "Family",
+      "area": "洛東",
+      "category": "寺社景點",
+      "name": "清水寺・二年坂・產寧坂",
+      "booking_req": "免預約",
+      "dec_notice": "冬季石階清晨偶有結露濕滑，家庭同行建議搭計程車直上松原通口再緩步往下走。",
+      "maps_url": "https://maps.google.com/?q=Kiyomizu-dera+Kyoto",
+      "source_url": "https://www.kiyomizudera.or.jp/",
+      "status": "已排入",
+      "notes": "經典東山路線，安排平日上午避開人潮，沿途茶屋可隨時坐下歇腳。"
+    },
+    {
+      "id": "KYO-007",
+      "phase": "Family",
+      "area": "洛南・伏見",
+      "category": "寺社景點",
+      "name": "伏見稻荷大社",
+      "booking_req": "免預約",
+      "dec_notice": "年末將近開始籌備初詣，12 月下旬周邊商店街攤販增多、人潮漸密。",
+      "maps_url": "https://maps.google.com/?q=Fushimi+Inari+Taisha+Kyoto",
+      "source_url": "https://inari.jp/",
+      "status": "已排入",
+      "notes": "家庭版走到奧社奉拜所（輕重石）即可折返，不必硬爬稻荷山頂。"
+    },
+    {
+      "id": "KYO-008",
+      "phase": "Family",
+      "area": "宇治",
+      "category": "寺社景點",
+      "name": "平等院鳳凰堂＆表參道抹茶",
+      "booking_req": "建議預約",
+      "dec_notice": "鳳凰堂內部參觀採現場限量整理券，冬季 16:15 停止售票；中村藤吉宇治本店年末排隊久。",
+      "maps_url": "https://maps.google.com/?q=Byodoin+Temple+Uji+Kyoto",
+      "source_url": "https://www.byodoin.or.jp/",
+      "status": "已排入",
+      "notes": "十圓硬幣上的建築，搭配宇治川河畔散步與熱騰騰抹茶蕎麥麵。"
+    },
+    {
+      "id": "KYO-009",
+      "phase": "Family",
+      "area": "洛東",
+      "category": "美食餐廳",
+      "name": "南禪寺順正（冬日湯豆腐懷石）",
+      "booking_req": "需預約",
+      "dec_notice": "12 月下旬忘年會旺季，務必提前 3 週以上線上預訂庭園包廂或桌席。",
+      "maps_url": "https://maps.google.com/?q=Nanzenji+Junsei+Kyoto",
+      "source_url": "https://www.to-fu.co.jp/",
+      "status": "已排入",
+      "notes": "冷天與家人圍爐吃熱呼呼京都湯豆腐，附日式庭園景致，長輩接受度極高。"
+    },
+    {
+      "id": "KYO-010",
+      "phase": "Both",
+      "area": "洛中",
+      "category": "購物散步",
+      "name": "錦市場＆新京極商店街",
+      "booking_req": "免預約",
+      "dec_notice": "12 月下旬京都家庭採買年貨（御節料理食材），市場極為熱鬧且部分攤位 17:00 即收攤。",
+      "maps_url": "https://maps.google.com/?q=Nishiki+Market+Kyoto",
+      "source_url": "https://www.kyoto-nishiki.or.jp/",
+      "status": "已排入",
+      "notes": "全遮雨棚商店街，雨天或寒流來襲時的絕佳散步備案。"
+    },
+    {
+      "id": "KYO-011",
+      "phase": "Both",
+      "area": "洛東",
+      "category": "咖啡甜點",
+      "name": "南禪寺藍瓶咖啡（Blue Bottle Kyoto）",
+      "booking_req": "免預約",
+      "dec_notice": "冬季上午剛開門人最少，戶外庭院風大建議坐町家室內區。",
+      "maps_url": "https://maps.google.com/?q=Blue+Bottle+Coffee+Kyoto+Cafe",
+      "source_url": "",
+      "status": "備案",
+      "notes": "百年京都町家改建，若南禪寺周邊走累了可隨時拐進來喝杯熱拿鐵。"
+    },
+    {
+      "id": "KYO-012",
+      "phase": "Family",
+      "area": "洛中",
+      "category": "寺社景點",
+      "name": "京都鐵道博物館＆梅小路公園",
+      "booking_req": "建議預約",
+      "dec_notice": "每週三休館，12/30–1/1 年末休館；雨雪天氣最完美的室內親子備案。",
+      "maps_url": "https://maps.google.com/?q=Kyoto+Railway+Museum",
+      "source_url": "https://www.kyotorailwaymuseum.jp/",
+      "status": "備案",
+      "notes": "全室內暖氣舒適、動線無障礙，若遇寒流下雨可直接替換戶外行程。"
+    },
+    {
+      "id": "KYO-013",
+      "phase": "Solo",
+      "area": "洛西・嵐山",
+      "category": "寺社景點",
+      "name": "大河內山莊庭園",
+      "booking_req": "免預約",
+      "dec_notice": "冬季夕陽約 16:40 下山，建議 15:00 前入場才拍得到京都市景與抹茶光影。",
+      "maps_url": "https://maps.google.com/?q=Okochi+Sanso+Garden+Kyoto",
+      "source_url": "",
+      "status": "備案",
+      "notes": "門票含現刷抹茶與和菓子，藏在竹林小徑盡頭，遊客遠比天龍寺少。"
+    },
+    {
+      "id": "KYO-014",
+      "phase": "Both",
+      "area": "宇治",
+      "category": "美食餐廳",
+      "name": "中村藤吉 宇治本店",
+      "booking_req": "免預約",
+      "dec_notice": "不接受訂位、現場抽號制，冬季限定熱抹茶善哉超受歡迎，建議 10:00 先抽號。",
+      "maps_url": "https://maps.google.com/?q=Nakamura+Tokichi+Honten+Uji",
+      "source_url": "https://tokichi.jp/",
+      "status": "備案",
+      "notes": "若平等院逛完還有體力排隊，可作為宇治下午茶口袋清單。"
+    }
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "date": "2027-12-11",
+      "weekday": "週六",
+      "phase": "Solo",
+      "area_summary": "洛中",
+      "slots": [
+        {
+          "time_slot": "下午",
+          "spot_id": "KYO-001",
+          "name": "關西機場抵達 → 京都二條城南 Check-in",
+          "area": "洛中",
+          "category": "交通設施",
+          "maps_url": "https://maps.google.com/?q=Nijo+Castle+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "",
+          "transport": "JR 特急 HARUKA（約 75 分）→ 京都車站轉地鐵烏丸線／東西線至二條城前站",
+          "memo": "先寄放行李、熟悉基地周邊超商與地鐵出口，順走二條城外護城河散步。"
+        },
+        {
+          "time_slot": "晚上",
+          "spot_id": "KYO-005",
+          "name": "六曜社珈琲店（地下店）",
+          "area": "洛中",
+          "category": "咖啡甜點",
+          "maps_url": "https://maps.google.com/?q=Rokuyosha+Coffee+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "12/31–1/2 可能年末公休，下午時段甜甜圈常提早售完。",
+          "transport": "地鐵東西線 二條城前 → 京都市役所前，步行 6 分",
+          "memo": "獨旅第一夜儀式感：河原町晚餐後到地下店喝杯深焙咖啡。"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2027-12-12",
+      "weekday": "週日",
+      "phase": "Solo",
+      "area_summary": "洛西・嵐山",
+      "slots": [
+        {
+          "time_slot": "上午",
+          "spot_id": "KYO-002",
+          "name": "西芳寺（苔寺）",
+          "area": "洛西・嵐山",
+          "category": "寺社景點",
+          "maps_url": "https://maps.google.com/?q=Saihoji+Temple+Kyoto",
+          "booking_req": "需預約",
+          "dec_notice": "12 月中旬起可能進入冬季休業或縮短參拜時段，需於官網提前 1–2 個月線上預約。",
+          "transport": "京都巴士 73 號至「苔寺・鈴蟲寺」終點站（約 45 分）",
+          "memo": "務必準時於預約場次前 15 分鐘抵達，記得穿好脫的保暖厚襪。"
+        },
+        {
+          "time_slot": "下午",
+          "spot_id": "KYO-003",
+          "name": "桂離宮",
+          "area": "洛西・嵐山",
+          "category": "寺社景點",
+          "maps_url": "https://maps.google.com/?q=Katsura+Imperial+Villa+Kyoto",
+          "booking_req": "需預約",
+          "dec_notice": "12/28–1/4 年末年始休宮；宮內廳官網於前月 1 日開放預約，建議定鬧鐘搶票。",
+          "transport": "阪急嵐山線 松尾大社 → 桂站，步行 18 分或搭計程車 5 分",
+          "memo": "攜帶護照正本與預約確認單，全程導覽約 60 分鐘。"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2027-12-13",
+      "weekday": "週一",
+      "phase": "Solo",
+      "area_summary": "洛北",
+      "slots": [
+        {
+          "time_slot": "上午",
+          "spot_id": "KYO-004",
+          "name": "大原三千院",
+          "area": "洛北",
+          "category": "寺社景點",
+          "maps_url": "https://maps.google.com/?q=Sanzen-in+Temple+Ohara+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "12 月山區氣溫低於市區 3–5°C，有機會遇見初雪，請備防滑鞋與暖暖包。",
+          "transport": "地鐵烏丸線至國際會館站 → 轉京都巴士 19 號至大原（約 25 分）",
+          "memo": "上午逛三千院與寶泉院額緣庭園，中午在參道吃熱湯蕎麥麵。"
+        },
+        {
+          "time_slot": "晚上",
+          "spot_id": "KYO-010",
+          "name": "烏丸御池周邊巷弄食堂",
+          "area": "洛中",
+          "category": "美食餐廳",
+          "maps_url": "https://maps.google.com/?q=Karasuma+Oike+Station+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "",
+          "transport": "地鐵烏丸線返回烏丸御池站",
+          "memo": "獨旅早點回基地泡澡暖身。"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "date": "2027-12-14",
+      "weekday": "週二",
+      "phase": "Solo",
+      "area_summary": "洛東",
+      "slots": [
+        {
+          "time_slot": "上午",
+          "spot_id": "",
+          "name": "哲學之道 → 銀閣寺冬日晨走",
+          "area": "洛東",
+          "category": "寺社景點",
+          "maps_url": "https://maps.google.com/?q=Ginkakuji+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "銀閣寺 12 月冬季營業時間縮短至 09:00–16:30。",
+          "transport": "市巴士 32 / 100 號至銀閣寺道",
+          "memo": "獨旅專屬慢拍時段，從銀閣寺一路往南散步到南禪寺。"
+        },
+        {
+          "time_slot": "下午",
+          "spot_id": "",
+          "name": "岡崎美術館群＆平安神宮周邊書店",
+          "area": "洛東",
+          "category": "購物散步",
+          "maps_url": "https://maps.google.com/?q=Kyoto+City+KYOCERA+Museum+of+Art",
+          "booking_req": "免預約",
+          "dec_notice": "京都市京瓷美術館每週一休館（今日週二正常開放）。",
+          "transport": "步行串聯南禪寺 → 岡崎公園",
+          "memo": "逛蔦屋書店岡崎店與細見美術館，視體力決定停留時間。"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "date": "2027-12-15",
+      "weekday": "週三",
+      "phase": "Solo",
+      "area_summary": "洛中",
+      "slots": [
+        {
+          "time_slot": "上午",
+          "spot_id": "KYO-001",
+          "name": "元離宮二條城",
+          "area": "洛中",
+          "category": "寺社景點",
+          "maps_url": "https://maps.google.com/?q=Nijo+Castle+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "12/26–12/31 年末休城，二之丸御殿 12 月週二可能休館，務必出發前再確認官網。",
+          "transport": "自基地步行 8 分鐘",
+          "memo": "避開週二休殿日，週三開門即入內聽鶯聲地板。"
+        },
+        {
+          "time_slot": "下午",
+          "spot_id": "KYO-010",
+          "name": "京都御苑散步＆寺町通古書雜貨",
+          "area": "洛中",
+          "category": "購物散步",
+          "maps_url": "https://maps.google.com/?q=Teramachi+Street+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "",
+          "transport": "步行／地鐵烏丸線 1 站至丸太町",
+          "memo": "探勘後續帶家人用餐的餐廳動線與洗手間位置。"
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "date": "2027-12-16",
+      "weekday": "週四",
+      "phase": "Solo",
+      "area_summary": "洛北・洛中",
+      "slots": [
+        {
+          "time_slot": "上午",
+          "spot_id": "",
+          "name": "下鴨神社・糺之森晨間參拜",
+          "area": "洛北",
+          "category": "寺社景點",
+          "maps_url": "https://maps.google.com/?q=Shimogamo+Shrine+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "",
+          "transport": "地鐵烏丸線至北大路站轉巴士或步行至賀茂川畔",
+          "memo": "獨旅最後一天，在鴨川三角洲跳烏龜石、買出町雙葉豆大福。"
+        },
+        {
+          "time_slot": "晚上",
+          "spot_id": "",
+          "name": "整理行李・迎接家人會合準備",
+          "area": "洛中",
+          "category": "住宿基地",
+          "maps_url": "https://maps.google.com/?q=Nijo+Castle+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "",
+          "transport": "返回二條城南基地",
+          "memo": "確認明天機場接駁班次與家庭房入住細節。"
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "date": "2027-12-17",
+      "weekday": "週五",
+      "phase": "Family",
+      "area_summary": "洛中",
+      "slots": [
+        {
+          "time_slot": "下午",
+          "spot_id": "",
+          "name": "京都車站迎接家人會合 → 基地入住",
+          "area": "洛中",
+          "category": "交通設施",
+          "maps_url": "https://maps.google.com/?q=Kyoto+Station",
+          "booking_req": "免預約",
+          "dec_notice": "",
+          "transport": "京都車站搭計程車直達二條城南基地（約 15 分，行李多最省力）",
+          "memo": "家庭旅遊第 1 天以安頓、休息為主，不塞趕場景點。"
+        },
+        {
+          "time_slot": "晚上",
+          "spot_id": "KYO-010",
+          "name": "京都車站空中徑路夜景＆伊勢丹晚餐",
+          "area": "洛中",
+          "category": "美食餐廳",
+          "maps_url": "https://maps.google.com/?q=Kyoto+Station+Building",
+          "booking_req": "建議預約",
+          "dec_notice": "12 月聖誕樹點燈期間人潮較多，晚餐建議 17:30 提早入座。",
+          "transport": "地鐵烏丸線直達京都車站",
+          "memo": "全家一起看京都塔與車站大階梯聖誕燈飾。"
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "date": "2027-12-18",
+      "weekday": "週六",
+      "phase": "Family",
+      "area_summary": "洛東",
+      "slots": [
+        {
+          "time_slot": "上午",
+          "spot_id": "KYO-006",
+          "name": "清水寺・二年坂・產寧坂",
+          "area": "洛東",
+          "category": "寺社景點",
+          "maps_url": "https://maps.google.com/?q=Kiyomizu-dera+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "冬季石階清晨偶有結露濕滑，家庭同行建議搭計程車直上松原通口再緩步往下走。",
+          "transport": "自基地搭計程車直上清水道／松原通口（約 20 分）",
+          "memo": "由高往低順行最不傷膝蓋，沿途吃熱抹茶與八橋。"
+        },
+        {
+          "time_slot": "下午",
+          "spot_id": "",
+          "name": "祇園花見小路＆八坂神社散策",
+          "area": "洛東",
+          "category": "購物散步",
+          "maps_url": "https://maps.google.com/?q=Yasaka+Shrine+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "注意花見小路私人巷道禁止攝影規定。",
+          "transport": "步行銜接至祇園四條，回程搭計程車或地鐵",
+          "memo": "下午安排茶屋歇腳，傍晚前輕鬆回基地休息。"
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "date": "2027-12-19",
+      "weekday": "週日",
+      "phase": "Family",
+      "area_summary": "洛南・伏見",
+      "slots": [
+        {
+          "time_slot": "上午",
+          "spot_id": "KYO-007",
+          "name": "伏見稻荷大社",
+          "area": "洛南・伏見",
+          "category": "寺社景點",
+          "maps_url": "https://maps.google.com/?q=Fushimi+Inari+Taisha+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "年末將近開始籌備初詣，12 月下旬周邊商店街攤販增多、人潮漸密。",
+          "transport": "京阪本線至伏見稻荷站，或 JR 奈良線至稻荷站出站即達",
+          "memo": "千本鳥居拍全家福，走到奧社奉拜所即折返。"
+        },
+        {
+          "time_slot": "下午",
+          "spot_id": "",
+          "name": "伏見酒藏散步（月桂冠大倉紀念館）",
+          "area": "洛南・伏見",
+          "category": "購物散步",
+          "maps_url": "https://maps.google.com/?q=Gekkeikan+Okura+Sake+Museum+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "12/28–1/4 年末休館，今日正常營業。",
+          "transport": "京阪本線 伏見稻荷 → 中書島，步行 6 分",
+          "memo": "大人品飲熱清酒、沿宇治川派流平緩散步。"
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "date": "2027-12-20",
+      "weekday": "週一",
+      "phase": "Family",
+      "area_summary": "宇治",
+      "slots": [
+        {
+          "time_slot": "上午",
+          "spot_id": "KYO-008",
+          "name": "平等院鳳凰堂＆表參道抹茶",
+          "area": "宇治",
+          "category": "寺社景點",
+          "maps_url": "https://maps.google.com/?q=Byodoin+Temple+Uji+Kyoto",
+          "booking_req": "建議預約",
+          "dec_notice": "鳳凰堂內部參觀採現場限量整理券，冬季 16:15 停止售票；中村藤吉宇治本店年末排隊久。",
+          "transport": "JR 奈良線快速至宇治站（約 20 分），步行 10 分",
+          "memo": "抵達後先看鳳凰堂整理券場次，再悠閒逛平等院表參道。"
+        },
+        {
+          "time_slot": "下午",
+          "spot_id": "",
+          "name": "宇治川朝霧橋＆茶道體驗",
+          "area": "宇治",
+          "category": "咖啡甜點",
+          "maps_url": "https://maps.google.com/?q=Uji+Bridge+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "河畔風勢較大，下午三點後降溫明顯，記得戴毛帽與手套。",
+          "transport": "JR 奈良線返回京都",
+          "memo": "可搭配備案清單中的中村藤吉宇治本店。"
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "date": "2027-12-21",
+      "weekday": "週二",
+      "phase": "Family",
+      "area_summary": "洛東",
+      "slots": [
+        {
+          "time_slot": "上午",
+          "spot_id": "",
+          "name": "南禪寺水路閣＆永觀堂外圍散步",
+          "area": "洛東",
+          "category": "寺社景點",
+          "maps_url": "https://maps.google.com/?q=Nanzen-ji+Temple+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "南禪寺境內免費開放且平緩寬敞，非常適合家庭冬日慢遊。",
+          "transport": "地鐵東西線 二條城前 → 蹴上站（直達約 12 分），步行 10 分",
+          "memo": "從二條城南搭東西線直達蹴上超順路！"
+        },
+        {
+          "time_slot": "午餐",
+          "spot_id": "KYO-009",
+          "name": "南禪寺順正（冬日湯豆腐懷石）",
+          "area": "洛東",
+          "category": "美食餐廳",
+          "maps_url": "https://maps.google.com/?q=Nanzenji+Junsei+Kyoto",
+          "booking_req": "需預約",
+          "dec_notice": "12 月下旬忘年會旺季，務必提前 3 週以上線上預訂庭園包廂或桌席。",
+          "transport": "南禪寺步行 3 分鐘",
+          "memo": "本次家庭旅遊重頭戲暖胃聚餐，餐後可順逛庭園。"
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "date": "2027-12-22",
+      "weekday": "週三",
+      "phase": "Family",
+      "area_summary": "洛西・嵐山",
+      "slots": [
+        {
+          "time_slot": "上午",
+          "spot_id": "",
+          "name": "嵐山渡月橋・天龍寺庭園",
+          "area": "洛西・嵐山",
+          "category": "寺社景點",
+          "maps_url": "https://maps.google.com/?q=Tenryu-ji+Temple+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "12 月保津川遊船為暖氣船班，若遇強風雨則停航。",
+          "transport": "JR 嵯峨野線 二條站 → 嵯峨嵐山站（約 11 分，超近基地！）",
+          "memo": "走天龍寺曹源池庭園北門出接竹林小徑，動線最順。"
+        },
+        {
+          "time_slot": "下午",
+          "spot_id": "",
+          "name": "嵐電足湯＆嵐山商店街買伴手禮",
+          "area": "洛西・嵐山",
+          "category": "購物散步",
+          "maps_url": "https://maps.google.com/?q=Arashiyama+Station+Randen",
+          "booking_req": "免預約",
+          "dec_notice": "",
+          "transport": "嵐電或 JR 返回二條站",
+          "memo": "冷天泡個嵐電車站足湯再搭車回家。"
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "date": "2027-12-23",
+      "weekday": "週四",
+      "phase": "Family",
+      "area_summary": "洛中",
+      "slots": [
+        {
+          "time_slot": "上午",
+          "spot_id": "KYO-010",
+          "name": "錦市場＆新京極商店街",
+          "area": "洛中",
+          "category": "購物散步",
+          "maps_url": "https://maps.google.com/?q=Nishiki+Market+Kyoto",
+          "booking_req": "免預約",
+          "dec_notice": "12 月下旬京都家庭採買年貨（御節料理食材），市場極為熱鬧且部分攤位 17:00 即收攤。",
+          "transport": "地鐵烏丸線至四條站，步行 5 分",
+          "memo": "感受京都年末年貨氣氛，順便完成全家藥妝與伴手禮採購。"
+        },
+        {
+          "time_slot": "晚上",
+          "spot_id": "",
+          "name": "平安夜前夕｜河原町／先斗町家庭聚餐",
+          "area": "洛中",
+          "category": "美食餐廳",
+          "maps_url": "https://maps.google.com/?q=Pontocho+Alley+Kyoto",
+          "booking_req": "需預約",
+          "dec_notice": "12/23–12/25 聖誕週熱門餐廳極難現場候位，務必提前一個月訂位。",
+          "transport": "步行於四條河原町周邊",
+          "memo": "安排壽喜燒或京都和牛燒肉作為 14 天收尾慶功宴。"
+        }
+      ]
+    },
+    {
+      "day": 14,
+      "date": "2027-12-24",
+      "weekday": "週五",
+      "phase": "Family",
+      "area_summary": "洛中",
+      "slots": [
+        {
+          "time_slot": "上午",
+          "spot_id": "",
+          "name": "二條城南退房 → 京都車站最後採買 → 關西機場",
+          "area": "洛中",
+          "category": "交通設施",
+          "maps_url": "https://maps.google.com/?q=Kansai+International+Airport",
+          "booking_req": "建議預約",
+          "dec_notice": "12/24 聖誕假期出境人潮多，建議提早 3 小時抵達關西機場。",
+          "transport": "計程車至京都車站 → JR HARUKA 特急直達關西機場（約 75 分）",
+          "memo": "預留時間在京都車站買最後的抹茶伴手禮，平安返台！"
+        }
+      ]
+    }
+  ]
+}
