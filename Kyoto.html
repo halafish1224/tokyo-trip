@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#173e32">
-  <meta name="description" content="2027 年 12 月京都旅遊手帳：6 天獨旅＋8 天家庭旅遊，共 14 天功課表總覽、逐日時間軸、Google Maps 一鍵導航、12 月年末提醒與離線備案清單。">
-  <title>京都冬日紀行 2027｜14 天獨旅・家庭旅行手帳</title>
+  <meta name="description" content="2027 年 12 月京都冬日旅行手帳：東橫INN 京都二條城南 100% 大眾運輸基地、獨旅高步數 6 天 × 家族輕鬆 8 天切換、全公車編號與地鐵轉乘動線、飯店周邊超市速查卡與離線快取。">
+  <title>京都冬日紀行 2027｜14 天全大眾運輸旅行手帳</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23962d38'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23ecd9a8' stroke-width='2.5'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='serif' font-weight='bold' fill='%23ffffff'%3E%E4%BA%AC%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
   <style>
     /* =====================================================================
        Scoped CSS for Kyoto 2027 Travel Journal (#kyoto-app)
-       延續 travel.itigre.com 冬日旅行手帳語彙，全面作用域隔離不影響站內其他頁面
+       延續 travel.itigre.com 冬日旅行手帳語彙，全面作用域隔離
        ===================================================================== */
     body.ky-body {
       margin: 0;
@@ -41,6 +41,8 @@
       --ky-solo-bg: #e7eef7;
       --ky-family-ink: #173e32;
       --ky-family-bg: #e8f0e6;
+      --ky-bus-bg: #1e4d3c;
+      --ky-rail-bg: #244875;
       --ky-radius: 6px;
       --ky-font-sans: "Noto Sans TC", system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
       --ky-font-serif: "Noto Serif TC", Georgia, "PMingLiU", serif;
@@ -53,11 +55,11 @@
       font-family: var(--ky-font-sans);
       font-size: 16px;
       line-height: 1.65;
-      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Solo 視角主題色（藍染靛青＋冷和紙） */
+    /* Solo 高步數模式主題色（藍染靛青＋冷和紙） */
     #kyoto-app[data-phase="solo"] {
       --ky-ink: #203f64;
       --ky-ink-soft: #315683;
@@ -84,24 +86,13 @@
       touch-action: manipulation;
     }
 
-    #kyoto-app button {
-      cursor: pointer;
-    }
+    #kyoto-app button { cursor: pointer; }
+    #kyoto-app a { color: var(--ky-ink-soft); text-underline-offset: 3px; }
+    #kyoto-app :focus-visible { outline: 3px solid var(--ky-gold); outline-offset: 2px; }
 
-    #kyoto-app a {
-      color: var(--ky-ink-soft);
-      text-underline-offset: 3px;
-    }
-
-    #kyoto-app :focus-visible {
-      outline: 3px solid var(--ky-gold);
-      outline-offset: 2px;
-    }
-
-    /* Layout Container */
     #kyoto-app .ky-wrap {
       width: 100%;
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -133,7 +124,6 @@
       text-decoration: none;
       color: #ffffff;
       font-weight: 700;
-      letter-spacing: 0.04em;
       min-width: 0;
     }
 
@@ -166,46 +156,36 @@
 
     #kyoto-app .ky-brand-sub {
       font-size: 0.72rem;
-      opacity: 0.82;
+      opacity: 0.85;
       letter-spacing: 0.08em;
     }
 
-    #kyoto-app .ky-top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
     #kyoto-app .ky-top-link {
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
       text-decoration: none;
       font-size: 0.82rem;
       padding: 6px 10px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 4px;
       min-height: 36px;
       display: inline-flex;
       align-items: center;
-      transition: background 0.15s ease;
+      white-space: nowrap;
     }
 
-    #kyoto-app .ky-top-link:hover {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-    }
+    #kyoto-app .ky-top-link:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
 
-    /* Hero */
+    /* Hero & Toyoko INN Base Transit Hub Card */
     #kyoto-app .ky-hero {
-      padding: 28px 0 20px;
+      padding: 24px 0 18px;
       border-bottom: 3px double var(--ky-line);
     }
 
     #kyoto-app .ky-hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       gap: 20px;
-      align-items: end;
+      align-items: start;
     }
 
     #kyoto-app .ky-eyebrow {
@@ -220,9 +200,8 @@
     #kyoto-app .ky-hero h1 {
       margin: 0 0 8px;
       font-family: var(--ky-font-serif);
-      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      font-size: clamp(1.7rem, 3.8vw, 2.5rem);
       line-height: 1.28;
-      letter-spacing: 0.03em;
       color: var(--ky-ink);
     }
 
@@ -232,7 +211,27 @@
       font-size: 0.52em;
       font-weight: 600;
       color: var(--ky-accent);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
+    }
+
+    #kyoto-app .ky-principle-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    #kyoto-app .ky-principle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--ky-pale);
+      border: 1px solid var(--ky-line);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ky-ink);
     }
 
     #kyoto-app .ky-hotel-card {
@@ -242,14 +241,33 @@
       border-radius: var(--ky-radius);
       padding: 14px 16px;
       box-shadow: 4px 4px 0 var(--ky-shadow);
+      min-width: 0;
+    }
+
+    #kyoto-app .ky-hotel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     #kyoto-app .ky-hotel-label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--ky-muted);
-      margin-bottom: 4px;
+    }
+
+    #kyoto-app .ky-hotel-map {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ky-ink);
+      text-decoration: none;
+      padding: 2px 8px;
+      border: 1px solid var(--ky-line);
+      border-radius: 4px;
+      background: var(--ky-pale);
     }
 
     #kyoto-app .ky-hotel-name {
@@ -257,29 +275,53 @@
       font-size: 1.08rem;
       font-weight: 700;
       color: var(--ky-ink);
-      margin: 0 0 4px;
+      margin: 4px 0 2px;
     }
 
     #kyoto-app .ky-hotel-note {
-      margin: 0;
-      font-size: 0.84rem;
+      margin: 0 0 10px;
+      font-size: 0.8rem;
       color: var(--ky-muted);
-      line-height: 1.5;
     }
 
-    /* Sync & Offline Status Bar */
+    #kyoto-app .ky-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    #kyoto-app .ky-hub-item {
+      padding: 6px 8px;
+      border-radius: 4px;
+      background: var(--ky-pale);
+      border: 1px solid var(--ky-line);
+      font-size: 0.76rem;
+      line-height: 1.35;
+    }
+
+    #kyoto-app .ky-hub-item strong {
+      display: block;
+      color: var(--ky-ink);
+      font-size: 0.78rem;
+    }
+
+    #kyoto-app .ky-hub-item span {
+      color: var(--ky-muted);
+    }
+
+    /* Sync Bar */
     #kyoto-app .ky-status-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 16px;
-      padding: 10px 14px;
+      margin-top: 14px;
+      padding: 9px 14px;
       background: var(--ky-pale);
       border: 1px solid var(--ky-line);
       border-radius: var(--ky-radius);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--ky-muted);
     }
 
@@ -295,27 +337,29 @@
       align-items: center;
       gap: 5px;
       min-height: 36px;
-      padding: 5px 12px;
+      padding: 4px 12px;
       background: var(--ky-card);
       border: 1px solid var(--ky-line);
       border-radius: 4px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--ky-ink);
     }
 
-    #kyoto-app .ky-sync-btn:hover {
-      background: var(--ky-paper);
+    /* Mode Switcher & Pace Banner */
+    #kyoto-app .ky-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 0 12px;
     }
 
-    /* Controls Bar: Phase Switcher + View Mode Switcher */
-    #kyoto-app .ky-controls {
+    #kyoto-app .ky-controls-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 18px 0 14px;
+      gap: 12px;
     }
 
     #kyoto-app .ky-phase-group {
@@ -325,20 +369,27 @@
     }
 
     #kyoto-app .ky-phase-btn {
-      min-height: 44px;
-      padding: 8px 15px;
+      min-height: 46px;
+      padding: 8px 14px;
       border: 1.5px solid var(--ky-line);
       background: var(--ky-card);
       color: var(--ky-ink);
       border-radius: 4px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       box-shadow: 2px 2px 0 var(--ky-shadow);
       transition: all 0.15s ease;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      line-height: 1.25;
     }
 
-    #kyoto-app .ky-phase-btn:hover {
-      border-color: var(--ky-ink);
+    #kyoto-app .ky-phase-btn small {
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.85;
     }
 
     #kyoto-app .ky-phase-btn[aria-pressed="true"] {
@@ -359,8 +410,41 @@
       border-color: var(--ky-family-ink);
     }
 
+    #kyoto-app .ky-pace-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--ky-radius);
+      background: var(--ky-card);
+      border: 1px solid var(--ky-line);
+      border-left: 5px solid var(--ky-ink);
+      font-size: 0.86rem;
+    }
+
+    #kyoto-app .ky-pace-banner strong {
+      color: var(--ky-ink);
+      margin-right: 6px;
+    }
+
+    #kyoto-app .ky-pace-steps {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--ky-ink);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* View Tabs (4 views: 功課表 / 逐日動線 / 周邊超市 / 備案口袋) */
     #kyoto-app .ky-view-tabs {
       display: inline-flex;
+      flex-wrap: wrap;
       background: var(--ky-pale);
       border: 1.5px solid var(--ky-line);
       border-radius: 6px;
@@ -370,21 +454,20 @@
 
     #kyoto-app .ky-view-tab {
       min-height: 40px;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border: 0;
       background: transparent;
       color: var(--ky-muted);
       border-radius: 4px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
     #kyoto-app .ky-view-tab[aria-selected="true"] {
       background: var(--ky-card);
       color: var(--ky-ink);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
     }
 
     #kyoto-app .ky-count-pill {
@@ -398,27 +481,43 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Section visibility */
-    #kyoto-app .ky-panel {
-      display: none;
+    /* Panels */
+    #kyoto-app .ky-panel { display: none; }
+    #kyoto-app .ky-panel.is-active { display: block; }
+
+    /* Transit Badges (Bus numbers & Rail/Subway lines) */
+    #kyoto-app .ky-transit-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 7px;
     }
 
-    #kyoto-app .ky-panel.is-active {
-      display: block;
+    #kyoto-app .ky-tchip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
     }
 
-    /* =====================================================================
-       View 1: 功課表網格總覽 (Timetable Grid)
-       ===================================================================== */
+    #kyoto-app .ky-tchip-bus { background: var(--ky-bus-bg); }
+    #kyoto-app .ky-tchip-rail { background: var(--ky-rail-bg); }
+
+    /* View 1: Timetable Grid */
     #kyoto-app .ky-grid-hint {
       margin: 0 0 12px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--ky-muted);
     }
 
     #kyoto-app .ky-timetable-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 14px;
     }
 
@@ -433,36 +532,27 @@
       border-radius: var(--ky-radius);
       padding: 14px;
       box-shadow: 4px 4px 0 var(--ky-shadow);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease;
       min-width: 0;
     }
 
-    #kyoto-app .ky-tt-card[data-day-phase="Solo"] {
-      border-top-color: var(--ky-solo-ink);
-    }
-
-    #kyoto-app .ky-tt-card[data-day-phase="Family"] {
-      border-top-color: var(--ky-family-ink);
-    }
-
-    #kyoto-app .ky-tt-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 5px 6px 0 var(--ky-shadow);
-    }
+    #kyoto-app .ky-tt-card[data-day-phase="Solo"] { border-top-color: var(--ky-solo-ink); }
+    #kyoto-app .ky-tt-card[data-day-phase="Family"] { border-top-color: var(--ky-family-ink); }
+    #kyoto-app .ky-tt-card:hover { transform: translateY(-2px); }
 
     #kyoto-app .ky-tt-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
       border-bottom: 1px dashed var(--ky-line);
     }
 
     #kyoto-app .ky-tt-day {
       font-family: var(--ky-font-serif);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       color: var(--ky-ink);
@@ -493,12 +583,11 @@
       grid-template-columns: 44px minmax(0, 1fr);
       gap: 8px;
       align-items: start;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       line-height: 1.45;
     }
 
     #kyoto-app .ky-tt-slot-label {
-      display: inline-block;
       text-align: center;
       padding: 1px 4px;
       border-radius: 3px;
@@ -508,14 +597,8 @@
       font-weight: 700;
     }
 
-    #kyoto-app .ky-tt-slot-text {
-      color: var(--ky-ink);
-      overflow-wrap: anywhere;
-    }
-
-    #kyoto-app .ky-tt-slot-text.is-empty {
-      color: #9aa8a1;
-    }
+    #kyoto-app .ky-tt-slot-text { color: var(--ky-ink); overflow-wrap: anywhere; }
+    #kyoto-app .ky-tt-slot-text.is-empty { color: #9aa8a1; }
 
     #kyoto-app .ky-tt-foot {
       display: flex;
@@ -526,27 +609,17 @@
       margin-top: 10px;
       padding-top: 8px;
       border-top: 1px solid var(--ky-pale);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
     }
 
-    /* =====================================================================
-       View 2: 逐日行程卡片 (Daily Timeline Cards)
-       ===================================================================== */
-    #kyoto-app .ky-day-strip-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
+    /* View 2: Daily Timeline Cards */
     #kyoto-app .ky-day-strip {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding: 4px 2px 8px;
+      padding: 4px 2px 10px;
+      margin-bottom: 12px;
       scrollbar-width: thin;
-      flex: 1;
-      min-width: 0;
     }
 
     #kyoto-app .ky-day-pill {
@@ -563,10 +636,6 @@
       white-space: nowrap;
     }
 
-    #kyoto-app .ky-day-pill:hover {
-      background: var(--ky-pale);
-    }
-
     #kyoto-app .ky-day-list {
       display: flex;
       flex-direction: column;
@@ -580,24 +649,19 @@
       border-radius: var(--ky-radius);
       box-shadow: 5px 5px 0 var(--ky-shadow);
       overflow: hidden;
-      scroll-margin-top: 80px;
+      scroll-margin-top: 78px;
       min-width: 0;
     }
 
-    #kyoto-app .ky-day-card[data-day-phase="Solo"] {
-      border-top-color: var(--ky-solo-ink);
-    }
-
-    #kyoto-app .ky-day-card[data-day-phase="Family"] {
-      border-top-color: var(--ky-family-ink);
-    }
+    #kyoto-app .ky-day-card[data-day-phase="Solo"] { border-top-color: var(--ky-solo-ink); }
+    #kyoto-app .ky-day-card[data-day-phase="Family"] { border-top-color: var(--ky-family-ink); }
 
     #kyoto-app .ky-day-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 18px;
+      padding: 15px 18px;
       background: var(--ky-pale);
       border-bottom: 2px solid var(--ky-line);
       flex-wrap: wrap;
@@ -635,11 +699,10 @@
       font-family: var(--ky-font-serif);
       font-size: 1.12rem;
       color: var(--ky-ink);
-      line-height: 1.35;
     }
 
     #kyoto-app .ky-day-meta p {
-      margin: 3px 0 0;
+      margin: 2px 0 0;
       font-size: 0.82rem;
       color: var(--ky-muted);
       font-variant-numeric: tabular-nums;
@@ -659,10 +722,7 @@
       min-width: 0;
     }
 
-    #kyoto-app .ky-event:last-child {
-      border-bottom: 0;
-      padding-bottom: 6px;
-    }
+    #kyoto-app .ky-event:last-child { border-bottom: 0; padding-bottom: 6px; }
 
     #kyoto-app .ky-event::before {
       content: "";
@@ -680,12 +740,11 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
       margin-bottom: 8px;
     }
 
     #kyoto-app .ky-slot-pill {
-      display: inline-block;
       padding: 2px 10px;
       border-radius: 3px;
       background: var(--ky-ink);
@@ -695,7 +754,7 @@
     }
 
     #kyoto-app .ky-event h3 {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: 1.08rem;
       font-weight: 700;
       color: var(--ky-ink);
@@ -704,11 +763,32 @@
 
     #kyoto-app .ky-transport {
       margin: 8px 0;
-      padding: 9px 12px;
+      padding: 11px 13px;
       background: var(--ky-pale);
-      border-left: 3px solid var(--ky-ink);
-      border-radius: 3px;
-      font-size: 0.86rem;
+      border-left: 4px solid var(--ky-ink);
+      border-radius: 4px;
+      font-size: 0.87rem;
+      color: var(--ky-ink);
+      overflow-wrap: anywhere;
+      line-height: 1.6;
+    }
+
+    #kyoto-app .ky-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    #kyoto-app .ky-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      background: #f8f9f7;
+      border: 1px solid var(--ky-line);
+      border-radius: 4px;
+      font-size: 0.81rem;
       color: var(--ky-ink);
       overflow-wrap: anywhere;
     }
@@ -724,11 +804,6 @@
       color: var(--ky-warn-ink);
       line-height: 1.55;
       overflow-wrap: anywhere;
-    }
-
-    #kyoto-app .ky-dec-alert strong {
-      display: inline-block;
-      margin-right: 4px;
     }
 
     #kyoto-app .ky-memo {
@@ -750,7 +825,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      min-height: 40px;
+      min-height: 42px;
       padding: 7px 14px;
       background: var(--ky-ink);
       color: #ffffff;
@@ -760,78 +835,87 @@
       font-weight: 700;
     }
 
-    #kyoto-app .ky-map-btn:hover {
-      background: var(--ky-ink-soft);
+    #kyoto-app .ky-map-btn:hover { background: var(--ky-ink-soft); color: #ffffff; }
+
+    /* View 3: 飯店周邊超市速查卡片 */
+    #kyoto-app .ky-super-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: var(--ky-card);
+      border: 1px solid var(--ky-line);
+      border-radius: var(--ky-radius);
+    }
+
+    #kyoto-app .ky-super-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    #kyoto-app .ky-chip-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border: 1px solid var(--ky-line);
+      border-radius: 99px;
+      background: var(--ky-paper);
+      color: var(--ky-ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    #kyoto-app .ky-chip-btn[aria-pressed="true"] {
+      background: var(--ky-ink);
+      border-color: var(--ky-ink);
       color: #ffffff;
     }
 
-    /* Badges */
-    #kyoto-app .ky-badge {
+    #kyoto-app .ky-super-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    #kyoto-app .ky-super-card {
+      background: var(--ky-card);
+      border: 1px solid var(--ky-line);
+      border-top: 5px solid var(--ky-gold);
+      border-radius: var(--ky-radius);
+      padding: 16px;
+      box-shadow: 4px 4px 0 var(--ky-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    #kyoto-app .ky-super-card h3 {
+      margin: 6px 0 4px;
+      font-family: var(--ky-font-serif);
+      font-size: 1.06rem;
+      color: var(--ky-ink);
+      overflow-wrap: anywhere;
+    }
+
+    #kyoto-app .ky-super-hours {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      padding: 2px 8px;
-      border-radius: 3px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      line-height: 1.35;
-      white-space: nowrap;
-    }
-
-    #kyoto-app .ky-badge-solo {
-      background: var(--ky-solo-bg);
-      color: var(--ky-solo-ink);
-      border: 1px solid #b5c8df;
-    }
-
-    #kyoto-app .ky-badge-family {
-      background: var(--ky-family-bg);
-      color: var(--ky-family-ink);
-      border: 1px solid #b7cbb4;
-    }
-
-    #kyoto-app .ky-badge-both {
-      background: #f3efe4;
-      color: #6b5424;
-      border: 1px solid #d9cca9;
-    }
-
-    #kyoto-app .ky-badge-area {
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 4px;
       background: var(--ky-pale);
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--ky-ink);
+      margin-top: 4px;
     }
 
-    #kyoto-app .ky-badge-cat {
-      background: #f4f4f2;
-      color: var(--ky-muted);
-    }
-
-    #kyoto-app .ky-badge-booking-req {
-      background: #b91c1c;
-      color: #ffffff;
-    }
-
-    #kyoto-app .ky-badge-booking-rec {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #f59e0b;
-    }
-
-    #kyoto-app .ky-badge-booking-done {
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
-    }
-
-    #kyoto-app .ky-badge-dec {
-      background: var(--ky-warn-bg);
-      color: var(--ky-warn-ink);
-      border: 1px solid var(--ky-warn-border);
-    }
-
-    /* =====================================================================
-       View 3: 備案口袋清單 (Pocket Backup Spots)
-       ===================================================================== */
+    /* View 4: 備案口袋清單 */
     #kyoto-app .ky-pocket-bar {
       display: flex;
       flex-wrap: wrap;
@@ -855,18 +939,12 @@
       font-size: 0.9rem;
     }
 
-    #kyoto-app .ky-search {
-      flex: 1 1 200px;
-      min-width: 0;
-    }
-
-    #kyoto-app .ky-select {
-      flex: 0 1 160px;
-    }
+    #kyoto-app .ky-search { flex: 1 1 200px; min-width: 0; }
+    #kyoto-app .ky-select { flex: 0 1 165px; }
 
     #kyoto-app .ky-pocket-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 14px;
     }
 
@@ -887,7 +965,7 @@
     #kyoto-app .ky-spot-card h3 {
       margin: 6px 0 4px;
       font-family: var(--ky-font-serif);
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       color: var(--ky-ink);
       overflow-wrap: anywhere;
     }
@@ -898,6 +976,30 @@
       gap: 6px;
     }
 
+    /* Badges */
+    #kyoto-app .ky-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    #kyoto-app .ky-badge-solo { background: var(--ky-solo-bg); color: var(--ky-solo-ink); border: 1px solid #b5c8df; }
+    #kyoto-app .ky-badge-family { background: var(--ky-family-bg); color: var(--ky-family-ink); border: 1px solid #b7cbb4; }
+    #kyoto-app .ky-badge-both { background: #f3efe4; color: #6b5424; border: 1px solid #d9cca9; }
+    #kyoto-app .ky-badge-area { background: var(--ky-pale); color: var(--ky-ink); }
+    #kyoto-app .ky-badge-cat { background: #f4f4f2; color: var(--ky-muted); }
+    #kyoto-app .ky-badge-night { background: #1e293b; color: #fde68a; }
+    #kyoto-app .ky-badge-booking-req { background: #b91c1c; color: #ffffff; }
+    #kyoto-app .ky-badge-booking-rec { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    #kyoto-app .ky-badge-booking-done { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    #kyoto-app .ky-badge-dec { background: var(--ky-warn-bg); color: var(--ky-warn-ink); border: 1px solid var(--ky-warn-border); }
+
     #kyoto-app .ky-empty {
       padding: 36px 20px;
       text-align: center;
@@ -907,10 +1009,9 @@
       color: var(--ky-muted);
     }
 
-    /* Footer */
     #kyoto-app .ky-footer {
       margin-top: 36px;
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid var(--ky-line);
       font-size: 0.8rem;
       color: var(--ky-muted);
@@ -920,87 +1021,53 @@
       gap: 8px;
     }
 
-    /* Mobile Fixed Bottom Nav */
-    #kyoto-app .ky-bottom-nav {
-      display: none;
-    }
+    #kyoto-app .ky-bottom-nav { display: none; }
 
-    /* Responsive: Mobile (<= 720px) */
-    @media (max-width: 720px) {
-      #kyoto-app .ky-wrap {
-        padding: 0 14px;
-      }
-
-      #kyoto-app .ky-hero {
-        padding: 20px 0 16px;
-      }
-
-      #kyoto-app .ky-hero-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      #kyoto-app .ky-controls {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        padding: 14px 0 12px;
-      }
+    /* Responsive Mobile (<= 740px) */
+    @media (max-width: 740px) {
+      #kyoto-app .ky-wrap { padding: 0 14px; }
+      #kyoto-app .ky-hero { padding: 18px 0 14px; }
+      #kyoto-app .ky-hero-grid { grid-template-columns: 1fr; gap: 14px; }
+      #kyoto-app .ky-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
       #kyoto-app .ky-phase-group {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 6px;
+        width: 100%;
       }
 
       #kyoto-app .ky-phase-btn {
         padding: 8px 6px;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
+        align-items: center;
         text-align: center;
       }
 
       #kyoto-app .ky-view-tabs {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         width: 100%;
       }
 
       #kyoto-app .ky-view-tab {
-        padding: 6px 4px;
-        font-size: 0.8rem;
+        padding: 7px 6px;
+        font-size: 0.82rem;
         text-align: center;
       }
 
       #kyoto-app .ky-timetable-grid,
+      #kyoto-app .ky-super-grid,
       #kyoto-app .ky-pocket-grid {
         grid-template-columns: 1fr;
       }
 
-      #kyoto-app .ky-day-header {
-        padding: 14px;
-      }
-
-      #kyoto-app .ky-timeline {
-        padding: 6px 14px 14px;
-      }
-
-      #kyoto-app .ky-event {
-        padding: 14px 0 14px 14px;
-      }
-
-      #kyoto-app .ky-pocket-bar {
-        padding: 12px;
-      }
-
+      #kyoto-app .ky-day-header { padding: 14px; }
+      #kyoto-app .ky-timeline { padding: 6px 14px 14px; }
+      #kyoto-app .ky-event { padding: 14px 0 14px 14px; }
       #kyoto-app .ky-select,
-      #kyoto-app .ky-search {
-        flex: 1 1 100%;
-        width: 100%;
-      }
-
-      #kyoto-app .ky-map-btn {
-        width: 100%;
-      }
+      #kyoto-app .ky-search { flex: 1 1 100%; width: 100%; }
+      #kyoto-app .ky-map-btn { width: 100%; }
 
       #kyoto-app .ky-bottom-nav {
         position: fixed;
@@ -1014,13 +1081,13 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 4px;
         padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.14);
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.16);
       }
 
       #kyoto-app .ky-bottom-nav button {
         border: 0;
         background: transparent;
-        color: rgba(255, 255, 255, 0.86);
+        color: rgba(255, 255, 255, 0.88);
         border-radius: 4px;
         min-height: 52px;
         padding: 4px 2px;
@@ -1029,7 +1096,7 @@
         align-items: center;
         justify-content: center;
         gap: 2px;
-        font-size: 0.74rem;
+        font-size: 0.73rem;
         font-weight: 700;
       }
 
@@ -1038,24 +1105,16 @@
         color: var(--ky-ink);
       }
 
-      #kyoto-app .ky-bnav-icon {
-        font-size: 1.05rem;
-        line-height: 1;
-      }
+      #kyoto-app .ky-bnav-icon { font-size: 1.05rem; line-height: 1; }
     }
 
     @media print {
       #kyoto-app .ky-topbar,
       #kyoto-app .ky-controls,
-      #kyoto-app .ky-day-strip-wrap,
+      #kyoto-app .ky-day-strip,
       #kyoto-app .ky-bottom-nav,
-      #kyoto-app .ky-sync-btn {
-        display: none !important;
-      }
-      #kyoto-app {
-        background: #ffffff;
-        padding-bottom: 0;
-      }
+      #kyoto-app .ky-sync-btn { display: none !important; }
+      #kyoto-app { background: #ffffff; padding-bottom: 0; }
     }
   </style>
 </head>
@@ -1068,30 +1127,39 @@
           <span class="ky-stamp" aria-hidden="true">京</span>
           <span class="ky-brand-text">
             <span class="ky-brand-title">京都冬日手帳 2027</span>
-            <span class="ky-brand-sub">KYOTO WINTER · 14 DAYS</span>
+            <span class="ky-brand-sub">100% PUBLIC TRANSIT · 14 DAYS</span>
           </span>
         </a>
-        <div class="ky-top-actions">
-          <a class="ky-top-link" href="./index.html">← 旅遊入口</a>
-        </div>
+        <a class="ky-top-link" href="./index.html">← 旅遊入口</a>
       </div>
     </header>
 
     <main id="kyoto-top" class="ky-wrap">
-      <!-- Hero & Base Hotel -->
+      <!-- Hero & Toyoko INN Base Transit Hub -->
       <section class="ky-hero" aria-labelledby="ky-title">
         <div class="ky-hero-grid">
           <div>
-            <p class="ky-eyebrow">KYOTO · DECEMBER 2027</p>
+            <p class="ky-eyebrow">KYOTO · 2027/12/11 – 12/24</p>
             <h1 id="ky-title">
               京都，冬日慢行。
-              <span id="ky-subtitle">6 天獨旅 × 8 天家庭｜14 天京都深度慢遊</span>
+              <span id="ky-subtitle">6 天獨旅高步數 × 8 天家族輕鬆｜100% 大眾運輸 14 日計畫</span>
             </h1>
+            <div class="ky-principle-pills">
+              <span class="ky-principle-pill">🚌 全程公車／地鐵／鐵道</span>
+              <span class="ky-principle-pill">🥾 獨旅 2–3 萬步</span>
+              <span class="ky-principle-pill">👨‍👩‍👧‍👦 家族 1–1.4 萬步</span>
+              <span class="ky-principle-pill">🔒 已隔離 04_Private</span>
+            </div>
           </div>
-          <aside class="ky-hotel-card" aria-label="基地住宿資訊">
-            <div class="ky-hotel-label">🏠 基地住宿 BASE HOTEL</div>
-            <p class="ky-hotel-name" id="ky-hotel-name">京都二條城南（洛中）</p>
-            <p class="ky-hotel-note" id="ky-hotel-note">近地鐵二條城前站／烏丸御池站，往返各區便利</p>
+
+          <aside class="ky-hotel-card" aria-label="基地住宿與大眾運輸節點">
+            <div class="ky-hotel-head">
+              <span class="ky-hotel-label">🏠 基地住宿 BASE HOTEL</span>
+              <a id="ky-hotel-map" class="ky-hotel-map" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x600109480e1ec549:0x145dfde2def7ccaa" target="_blank" rel="noopener noreferrer">📍 地圖</a>
+            </div>
+            <p class="ky-hotel-name" id="ky-hotel-name">東橫INN 京都二條城南</p>
+            <p class="ky-hotel-note" id="ky-hotel-note">100% 大眾運輸基地｜Check-in 15:00 / Check-out 10:00</p>
+            <div id="ky-hub-grid" class="ky-hub-grid"></div>
           </aside>
         </div>
 
@@ -1101,39 +1169,73 @@
         </div>
       </section>
 
-      <!-- Dual Phase Filter & View Switcher -->
-      <section class="ky-controls" aria-label="行程篩選與檢視切換">
-        <div class="ky-phase-group" role="group" aria-label="旅程階段視角">
-          <button type="button" class="ky-phase-btn" data-phase-btn="all" aria-pressed="true">全部 14 天</button>
-          <button type="button" class="ky-phase-btn" data-phase-btn="solo" aria-pressed="false">獨旅 6 天 (Solo)</button>
-          <button type="button" class="ky-phase-btn" data-phase-btn="family" aria-pressed="false">家庭 8 天 (Family)</button>
+      <!-- Mode Switcher (Solo High-Step / Family Relaxed) & View Tabs -->
+      <section class="ky-controls" aria-label="模式與檢視切換">
+        <div class="ky-controls-row">
+          <div class="ky-phase-group" role="group" aria-label="獨旅高步數與家族輕鬆模式切換">
+            <button type="button" class="ky-phase-btn" data-phase-btn="all" aria-pressed="true">
+              <span>全部 14 天</span>
+              <small>12/11–12/24</small>
+            </button>
+            <button type="button" class="ky-phase-btn" data-phase-btn="solo" aria-pressed="false">
+              <span>🥾 獨旅高步數</span>
+              <small>6 天 · 2–3萬步/日</small>
+            </button>
+            <button type="button" class="ky-phase-btn" data-phase-btn="family" aria-pressed="false">
+              <span>👨‍👩‍👧‍👦 家族輕鬆</span>
+              <small>8 天 · 1–1.4萬步/日</small>
+            </button>
+          </div>
+
+          <div class="ky-view-tabs" role="tablist" aria-label="檢視分頁">
+            <button type="button" role="tab" class="ky-view-tab" data-view-tab="grid" aria-selected="true">功課表總覽</button>
+            <button type="button" role="tab" class="ky-view-tab" data-view-tab="cards" aria-selected="false">逐日動線</button>
+            <button type="button" role="tab" class="ky-view-tab" data-view-tab="supermarkets" aria-selected="false">
+              🛒 周邊超市<span class="ky-count-pill" id="ky-super-count">0</span>
+            </button>
+            <button type="button" role="tab" class="ky-view-tab" data-view-tab="pocket" aria-selected="false">
+              備案＆餐廳<span class="ky-count-pill" id="ky-pocket-count">0</span>
+            </button>
+          </div>
         </div>
 
-        <div class="ky-view-tabs" role="tablist" aria-label="檢視模式">
-          <button type="button" role="tab" class="ky-view-tab" data-view-tab="grid" aria-selected="true">功課表總覽</button>
-          <button type="button" role="tab" class="ky-view-tab" data-view-tab="cards" aria-selected="false">逐日卡片</button>
-          <button type="button" role="tab" class="ky-view-tab" data-view-tab="pocket" aria-selected="false">
-            備案口袋<span class="ky-count-pill" id="ky-pocket-count">0</span>
-          </button>
+        <div id="ky-pace-banner" class="ky-pace-banner" role="status">
+          <span id="ky-pace-text"><strong>全部 14 天：</strong>前 6 天獨旅高步數深入秘境古道，後 8 天家族輕鬆走直達經典路線。</span>
+          <span id="ky-pace-steps" class="ky-pace-steps">100% 大眾運輸</span>
         </div>
       </section>
 
       <!-- View 1: 功課表網格總覽 -->
       <section id="ky-panel-grid" class="ky-panel is-active" aria-label="功課表網格總覽">
-        <p class="ky-grid-hint">點選任一天功課表，可直接跳轉至該日詳細時間軸、交通與地圖導航。</p>
+        <p class="ky-grid-hint">點選任一天功課表，可直接跳轉至該日「全大眾運輸動線（公車編號／地鐵轉乘）」與 Google Maps 導航。</p>
         <div id="ky-timetable-grid" class="ky-timetable-grid"></div>
       </section>
 
-      <!-- View 2: 逐日行程卡片 -->
-      <section id="ky-panel-cards" class="ky-panel" aria-label="逐日行程卡片">
-        <div class="ky-day-strip-wrap">
-          <nav id="ky-day-strip" class="ky-day-strip" aria-label="快速跳轉日期"></nav>
-        </div>
+      <!-- View 2: 逐日全大眾運輸動線卡片 -->
+      <section id="ky-panel-cards" class="ky-panel" aria-label="逐日全大眾運輸動線卡片">
+        <nav id="ky-day-strip" class="ky-day-strip" aria-label="快速跳轉日期"></nav>
         <div id="ky-day-list" class="ky-day-list"></div>
       </section>
 
-      <!-- View 3: 備案口袋清單 -->
-      <section id="ky-panel-pocket" class="ky-panel" aria-label="備案口袋清單">
+      <!-- View 3: 飯店周邊超市速查卡片 -->
+      <section id="ky-panel-supermarkets" class="ky-panel" aria-label="飯店周邊超市速查卡片">
+        <div class="ky-super-head">
+          <div>
+            <strong>🛒 東橫INN 京都二條城南｜周邊超市速查</strong>
+            <div style="font-size:0.82rem;color:var(--ky-muted)">日常補水、深夜宵夜、草莓熟食與大採購一站對照</div>
+          </div>
+          <div class="ky-super-filters" role="group" aria-label="超市條件篩選">
+            <button type="button" class="ky-chip-btn" data-super-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="ky-chip-btn" data-super-filter="walkable" aria-pressed="false">🚶 步行可達</button>
+            <button type="button" class="ky-chip-btn" data-super-filter="late_night" aria-pressed="false">🌙 深夜／24H</button>
+            <button type="button" class="ky-chip-btn" data-super-filter="bulk_buy" aria-pressed="false">🛍️ 大型採購</button>
+          </div>
+        </div>
+        <div id="ky-super-grid" class="ky-super-grid"></div>
+      </section>
+
+      <!-- View 4: 備案口袋清單（機場交通方案＆餐廳評比＆備案景點） -->
+      <section id="ky-panel-pocket" class="ky-panel" aria-label="備案口袋與機場餐廳清單">
         <div class="ky-pocket-bar">
           <select id="ky-filter-area" class="ky-select" aria-label="依京都分區篩選">
             <option value="all">全部京都分區</option>
@@ -1141,34 +1243,34 @@
           <select id="ky-filter-category" class="ky-select" aria-label="依類別篩選">
             <option value="all">全部類別</option>
           </select>
-          <input id="ky-filter-search" class="ky-search" type="search" placeholder="搜尋備案景點、關鍵字或冬季備註…" aria-label="搜尋備案景點">
+          <input id="ky-filter-search" class="ky-search" type="search" placeholder="搜尋備案景點、敘敘苑、HARUKA、公車編號…" aria-label="搜尋備案清單">
         </div>
         <div id="ky-pocket-grid" class="ky-pocket-grid"></div>
       </section>
 
       <footer class="ky-footer">
         <span>2027 京都冬日旅行手帳 · travel.itigre.com</span>
-        <span>資料來源：Google Sheets 自動同步（已隔離私人機密分頁）</span>
+        <span>資料來源：Google Sheets 自動同步（白名單隔離 04_Private）</span>
       </footer>
     </main>
 
-    <!-- Mobile Bottom Navigation -->
+    <!-- Mobile Fixed Bottom Navigation -->
     <nav class="ky-bottom-nav" aria-label="手機底部導覽">
       <button type="button" data-bnav="grid" aria-current="page">
         <span class="ky-bnav-icon" aria-hidden="true">📅</span>
         <span>功課表</span>
       </button>
       <button type="button" data-bnav="cards">
-        <span class="ky-bnav-icon" aria-hidden="true">🗂️</span>
-        <span>逐日行程</span>
+        <span class="ky-bnav-icon" aria-hidden="true">🚌</span>
+        <span>逐日動線</span>
+      </button>
+      <button type="button" data-bnav="supermarkets">
+        <span class="ky-bnav-icon" aria-hidden="true">🛒</span>
+        <span>周邊超市</span>
       </button>
       <button type="button" data-bnav="pocket">
         <span class="ky-bnav-icon" aria-hidden="true">🎒</span>
-        <span>備案口袋</span>
-      </button>
-      <button type="button" data-bnav="top">
-        <span class="ky-bnav-icon" aria-hidden="true">⬆️</span>
-        <span>回頂部</span>
+        <span>備案餐廳</span>
       </button>
     </nav>
   </div>
@@ -1178,12 +1280,13 @@
       'use strict';
 
       var DATA_URL = './data/kyoto-data.json';
-      var CACHE_KEY = 'kyoto_2027_trip_cache_v1';
+      var CACHE_KEY = 'kyoto_2027_trip_cache_v2';
 
       var state = {
         data: null,
         phase: 'all', // 'all' | 'solo' | 'family'
-        view: 'grid', // 'grid' | 'cards' | 'pocket'
+        view: 'grid', // 'grid' | 'cards' | 'supermarkets' | 'pocket'
+        superFilter: 'all', // 'all' | 'walkable' | 'late_night' | 'bulk_buy'
         areaFilter: 'all',
         categoryFilter: 'all',
         searchQuery: '',
@@ -1196,26 +1299,34 @@
         subtitle: document.getElementById('ky-subtitle'),
         hotelName: document.getElementById('ky-hotel-name'),
         hotelNote: document.getElementById('ky-hotel-note'),
+        hotelMap: document.getElementById('ky-hotel-map'),
+        hubGrid: document.getElementById('ky-hub-grid'),
         statusBar: document.getElementById('ky-status-bar'),
         syncText: document.getElementById('ky-sync-text'),
         refreshBtn: document.getElementById('ky-refresh-btn'),
         phaseBtns: document.querySelectorAll('[data-phase-btn]'),
         viewTabs: document.querySelectorAll('[data-view-tab]'),
         bottomBtns: document.querySelectorAll('[data-bnav]'),
+        superFilterBtns: document.querySelectorAll('[data-super-filter]'),
+        paceText: document.getElementById('ky-pace-text'),
+        paceSteps: document.getElementById('ky-pace-steps'),
+        superCount: document.getElementById('ky-super-count'),
         pocketCount: document.getElementById('ky-pocket-count'),
         panelGrid: document.getElementById('ky-panel-grid'),
         panelCards: document.getElementById('ky-panel-cards'),
+        panelSuper: document.getElementById('ky-panel-supermarkets'),
         panelPocket: document.getElementById('ky-panel-pocket'),
         timetableGrid: document.getElementById('ky-timetable-grid'),
         dayStrip: document.getElementById('ky-day-strip'),
         dayList: document.getElementById('ky-day-list'),
+        superGrid: document.getElementById('ky-super-grid'),
         filterArea: document.getElementById('ky-filter-area'),
         filterCategory: document.getElementById('ky-filter-category'),
         filterSearch: document.getElementById('ky-filter-search'),
         pocketGrid: document.getElementById('ky-pocket-grid'),
       };
 
-      function escapeHtml(str) {
+      function esc(str) {
         return String(str == null ? '' : str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
@@ -1226,42 +1337,103 @@
 
       function safeUrl(url) {
         var s = String(url || '').trim();
+        return /^https?:\/\//i.test(s) ? s : '';
+      }
+
+      /**
+       * 自動從交通文字中萃取公車編號與軌道／地鐵路線，產生高對比速查徽章
+       */
+      function extractTransitChips(text) {
+        var s = String(text || '');
         if (!s) return '';
-        if (/^https?:\/\//i.test(s)) return s;
-        return '';
+        var chips = [];
+        var seen = {};
+
+        function addChip(type, label) {
+          var key = type + ':' + label;
+          if (seen[key]) return;
+          seen[key] = true;
+          chips.push(
+            '<span class="ky-tchip ky-tchip-' +
+              type +
+              '">' +
+              (type === 'bus' ? '🚌 ' : '🚇 ') +
+              esc(label) +
+              '</span>'
+          );
+        }
+
+        // 公車編號（市巴士 9 號 / 12 號 / 207 號 / 京都巴士 17 號 / 利木津巴士 等）
+        var busMatches = s.match(/(?:市巴士|京都巴士|JR\s*巴士)\s*\d+(?:\s*[\/／、]\s*\d+)*\s*號?|利木津巴士|(?<![0-9A-Za-z])(?:9|12|17|19|205|207|5|8|15|50|52|55|63|73|91|100|101|102)\s*號(?:公車|巴士)?/g);
+        if (busMatches) {
+          busMatches.forEach(function (m) {
+            var clean = m.replace(/公車/g, '').replace(/\s+/g, ' ').trim();
+            if (/^\d+\s*號$/.test(clean)) clean = '市巴士 ' + clean;
+            if (clean && clean !== '市' && clean !== '京都') {
+              addChip('bus', clean);
+            }
+          });
+        }
+
+        // 地鐵與鐵道
+        var railPatterns = [
+          /地下?鐵東西線/g,
+          /地下?鐵烏丸線/g,
+          /JR\s*特急\s*HARUKA/gi,
+          /JR\s*奈良線/gi,
+          /JR\s*嵯峨野線/gi,
+          /嵐電(?:北野線|嵐山本線)?/g,
+          /叡山電鐵(?:鞍馬線|本線)?/g,
+          /京阪(?:本線|鴨東線|電車)/g,
+          /近鐵(?:特急|京都線)/g,
+          /阪急(?:京都線|嵐山線)/g,
+        ];
+        railPatterns.forEach(function (re) {
+          var matches = s.match(re);
+          if (matches) {
+            matches.forEach(function (m) {
+              addChip('rail', m.trim());
+            });
+          }
+        });
+
+        if (!chips.length) return '';
+        return '<div class="ky-transit-chips">' + chips.slice(0, 6).join('') + '</div>';
       }
 
       function phaseBadgeHtml(phase) {
-        if (phase === 'Solo') return '<span class="ky-badge ky-badge-solo">獨旅 Solo</span>';
-        if (phase === 'Family') return '<span class="ky-badge ky-badge-family">家庭 Family</span>';
-        return '<span class="ky-badge ky-badge-both">獨旅＆家庭</span>';
+        if (phase === 'Solo') return '<span class="ky-badge ky-badge-solo">🥾 獨旅高步數</span>';
+        if (phase === 'Family') return '<span class="ky-badge ky-badge-family">👨‍👩‍👧‍👦 家族輕鬆</span>';
+        return '<span class="ky-badge ky-badge-both">獨旅＆家族</span>';
       }
 
       function bookingBadgeHtml(req) {
         var s = String(req || '').trim();
-        if (!s || s === '免預約') return '';
-        if (s.indexOf('需預約') !== -1) {
+        if (!s || s === '免預約' || s === '無') return '';
+        if (/需預約|務必提前|須提前|搶訂|預約制/.test(s)) {
           return '<span class="ky-badge ky-badge-booking-req">🔔 需預約</span>';
         }
-        if (s.indexOf('已預約') !== -1) {
+        if (/已預約|已預訂/.test(s)) {
           return '<span class="ky-badge ky-badge-booking-done">✓ 已預約</span>';
         }
-        return '<span class="ky-badge ky-badge-booking-rec">📅 ' + escapeHtml(s) + '</span>';
+        if (/建議|抽號|登記|劃位/.test(s)) {
+          return '<span class="ky-badge ky-badge-booking-rec">📅 建議預約／抽號</span>';
+        }
+        return '';
       }
 
       function matchesPhase(itemPhase) {
         if (state.phase === 'all') return true;
         var p = String(itemPhase || '').toLowerCase();
-        if (state.phase === 'solo') return p === 'solo' || p === 'both';
-        if (state.phase === 'family') return p === 'family' || p === 'both';
+        if (state.phase === 'solo') return p === 'solo' || p === 'both' || p === 'all';
+        if (state.phase === 'family') return p === 'family' || p === 'both' || p === 'all';
         return true;
       }
 
       function readCache() {
         try {
           var raw = localStorage.getItem(CACHE_KEY);
-          if (!raw) return null;
-          return JSON.parse(raw);
+          return raw ? JSON.parse(raw) : null;
         } catch (e) {
           return null;
         }
@@ -1275,9 +1447,7 @@
           };
           localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
           state.cachedAt = payload.cachedAt;
-        } catch (e) {
-          // localStorage 空間不足或隱私模式時靜默忽略
-        }
+        } catch (e) {}
       }
 
       function updateStatusBar() {
@@ -1291,18 +1461,48 @@
         } else {
           els.statusBar.classList.remove('is-offline');
           els.syncText.textContent =
-            '✅ 最後同步：' + updatedLabel + '｜已寫入離線快取，日本無網路亦可查閱';
+            '✅ 最後同步：' + updatedLabel + '｜已寫入離線快取，日本地鐵無網路亦可查閱';
         }
       }
 
-      function renderMeta() {
+      function renderMetaAndPace() {
         var meta = (state.data && state.data.meta) || {};
         if (meta.subtitle) els.subtitle.textContent = meta.subtitle;
+
         if (meta.base_hotel) {
           var h = meta.base_hotel;
           els.hotelName.textContent = h.name + (h.area ? '（' + h.area + '）' : '');
-          els.hotelNote.textContent = h.note || '';
+          els.hotelNote.textContent = (h.address ? h.address + '｜' : '') + (h.note || '');
+          if (safeUrl(h.maps_url)) els.hotelMap.href = h.maps_url;
+          var hubs = h.transit_hubs || [];
+          els.hubGrid.innerHTML = hubs
+            .map(function (hub) {
+              return (
+                '<div class="ky-hub-item"><strong>' +
+                esc(hub.label) +
+                '</strong><span>' +
+                esc(hub.detail) +
+                '</span></div>'
+              );
+            })
+            .join('');
         }
+
+        var profiles = meta.pace_profiles || {};
+        if (state.phase === 'solo' && profiles.solo) {
+          els.paceText.innerHTML =
+            '<strong>🥾 ' + esc(profiles.solo.label) + '（' + esc(profiles.solo.days) + '）：</strong>' + esc(profiles.solo.summary);
+          els.paceSteps.textContent = profiles.solo.steps;
+        } else if (state.phase === 'family' && profiles.family) {
+          els.paceText.innerHTML =
+            '<strong>👨‍👩‍👧‍👦 ' + esc(profiles.family.label) + '（' + esc(profiles.family.days) + '）：</strong>' + esc(profiles.family.summary);
+          els.paceSteps.textContent = profiles.family.steps;
+        } else {
+          els.paceText.innerHTML =
+            '<strong>全部 14 天（12/11–12/24）：</strong>前 6 天獨旅高步數深入秘境古道，後 8 天家族輕鬆走直達經典路線；全程 100% 大眾運輸。';
+          els.paceSteps.textContent = '100% 大眾運輸';
+        }
+
         updateStatusBar();
       }
 
@@ -1324,20 +1524,22 @@
       function renderTimetableGrid() {
         var days = getFilteredDays();
         if (!days.length) {
-          els.timetableGrid.innerHTML = '<div class="ky-empty">目前篩選條件下尚無排定行程。</div>';
+          els.timetableGrid.innerHTML = '<div class="ky-empty">目前模式下尚無排定行程。</div>';
           return;
         }
 
-        var html = days
+        els.timetableGrid.innerHTML = days
           .map(function (d) {
             var buckets = { morning: [], afternoon: [], evening: [] };
             var hasBooking = false;
             var hasDecNotice = false;
+            var transitBlob = '';
 
             (d.slots || []).forEach(function (slot) {
               var b = bucketSlotTime(slot.time_slot);
               buckets[b].push(slot.name);
-              if (String(slot.booking_req || '').indexOf('需預約') !== -1) hasBooking = true;
+              transitBlob += ' ' + (slot.transport || '');
+              if (/需預約|務必提前|須提前|搶訂/.test(String(slot.booking_req || ''))) hasBooking = true;
               if (String(slot.dec_notice || '').trim()) hasDecNotice = true;
             });
 
@@ -1349,36 +1551,37 @@
               '<button type="button" class="ky-tt-card" data-jump-day="' +
               d.day +
               '" data-day-phase="' +
-              escapeHtml(d.phase) +
+              esc(d.phase) +
               '">' +
               '<div class="ky-tt-head">' +
               '<span class="ky-tt-day">Day ' +
               String(d.day).padStart(2, '0') +
               '</span>' +
               '<span class="ky-tt-date">' +
-              escapeHtml(d.date || '') +
+              esc(d.date || '') +
               ' ' +
-              escapeHtml(d.weekday || '') +
+              esc(d.weekday || '') +
               '</span>' +
               '</div>' +
               '<div class="ky-tt-area">📍 ' +
-              escapeHtml(d.area_summary || '待排定') +
+              esc(d.area_summary || '待排定') +
               '</div>' +
+              extractTransitChips(transitBlob) +
               '<div class="ky-tt-slots">' +
               '<div class="ky-tt-row"><span class="ky-tt-slot-label">上午</span><span class="ky-tt-slot-text' +
               (mText ? '' : ' is-empty') +
               '">' +
-              escapeHtml(mText || '—') +
+              esc(mText || '—') +
               '</span></div>' +
               '<div class="ky-tt-row"><span class="ky-tt-slot-label">下午</span><span class="ky-tt-slot-text' +
               (aText ? '' : ' is-empty') +
               '">' +
-              escapeHtml(aText || '—') +
+              esc(aText || '—') +
               '</span></div>' +
               '<div class="ky-tt-row"><span class="ky-tt-slot-label">晚上</span><span class="ky-tt-slot-text' +
               (eText ? '' : ' is-empty') +
               '">' +
-              escapeHtml(eText || '—') +
+              esc(eText || '—') +
               '</span></div>' +
               '</div>' +
               '<div class="ky-tt-foot">' +
@@ -1392,15 +1595,13 @@
             );
           })
           .join('');
-
-        els.timetableGrid.innerHTML = html;
       }
 
       function renderDailyCards() {
         var days = getFilteredDays();
         if (!days.length) {
           els.dayStrip.innerHTML = '';
-          els.dayList.innerHTML = '<div class="ky-empty">目前篩選條件下尚無逐日行程。</div>';
+          els.dayList.innerHTML = '<div class="ky-empty">目前模式下尚無逐日行程。</div>';
           return;
         }
 
@@ -1412,7 +1613,7 @@
               '">Day ' +
               String(d.day).padStart(2, '0') +
               ' · ' +
-              escapeHtml((d.date || '').slice(5)) +
+              esc((d.date || '').slice(5)) +
               '</button>'
             );
           })
@@ -1426,42 +1627,56 @@
                     .map(function (slot) {
                       var mapLink = safeUrl(slot.maps_url);
                       var decText = String(slot.dec_notice || '').trim();
+                      var bookingText = String(slot.booking_req || '').trim();
                       return (
                         '<li class="ky-event">' +
                         '<div class="ky-event-top">' +
                         '<span class="ky-slot-pill">' +
-                        escapeHtml(slot.time_slot || '時段') +
+                        esc(slot.time_slot || '主行程') +
                         '</span>' +
-                        (slot.area ? '<span class="ky-badge ky-badge-area">' + escapeHtml(slot.area) + '</span>' : '') +
-                        (slot.category ? '<span class="ky-badge ky-badge-cat">' + escapeHtml(slot.category) + '</span>' : '') +
-                        bookingBadgeHtml(slot.booking_req) +
+                        (slot.area ? '<span class="ky-badge ky-badge-area">' + esc(slot.area) + '</span>' : '') +
+                        (slot.category ? '<span class="ky-badge ky-badge-cat">' + esc(slot.category) + '</span>' : '') +
+                        bookingBadgeHtml(bookingText) +
                         '</div>' +
                         '<h3>' +
-                        escapeHtml(slot.name || '未命名行程') +
+                        esc(slot.name || '未命名行程') +
                         '</h3>' +
                         (slot.transport
-                          ? '<div class="ky-transport"><strong>🚆 交通：</strong>' + escapeHtml(slot.transport) + '</div>'
+                          ? '<div class="ky-transport">' +
+                            extractTransitChips(slot.transport) +
+                            '<strong>🚌 全大眾運輸動線：</strong>' +
+                            esc(slot.transport) +
+                            '</div>'
+                          : '') +
+                        (slot.walking_load || slot.opening_hours
+                          ? '<div class="ky-meta-row">' +
+                            (slot.walking_load ? '<span class="ky-meta-pill">👟 ' + esc(slot.walking_load) + '</span>' : '') +
+                            (slot.opening_hours ? '<span class="ky-meta-pill">🕒 ' + esc(slot.opening_hours) + '</span>' : '') +
+                            '</div>'
+                          : '') +
+                        (bookingText && bookingText !== '免預約' && bookingText !== '無'
+                          ? '<p class="ky-memo"><strong>📋 預約提醒：</strong>' + esc(bookingText) + '</p>'
                           : '') +
                         (decText
-                          ? '<div class="ky-dec-alert"><strong>❄️ 12 月年末注意：</strong>' + escapeHtml(decText) + '</div>'
+                          ? '<div class="ky-dec-alert"><strong>❄️ 12 月冬季／年末注意：</strong>' + esc(decText) + '</div>'
                           : '') +
-                        (slot.memo ? '<p class="ky-memo">' + escapeHtml(slot.memo) + '</p>' : '') +
+                        (slot.memo ? '<p class="ky-memo">' + esc(slot.memo) + '</p>' : '') +
                         (mapLink
                           ? '<div class="ky-event-actions"><a class="ky-map-btn" href="' +
-                            escapeHtml(mapLink) +
+                            esc(mapLink) +
                             '" target="_blank" rel="noopener noreferrer">📍 開啟 Google Maps 導航</a></div>'
                           : '') +
                         '</li>'
                       );
                     })
                     .join('')
-                : '<li class="ky-event"><p class="ky-memo">這一天尚未排入固定景點，可自由彈性安排或由備案口袋清單挑選。</p></li>';
+                : '<li class="ky-event"><p class="ky-memo">彈性自由日，可參考周邊超市與備案清單。</p></li>';
 
             return (
               '<article id="ky-day-' +
               d.day +
               '" class="ky-day-card" data-day-phase="' +
-              escapeHtml(d.phase) +
+              esc(d.phase) +
               '">' +
               '<header class="ky-day-header">' +
               '<div class="ky-day-title-group">' +
@@ -1470,12 +1685,12 @@
               '</div>' +
               '<div class="ky-day-meta">' +
               '<h2>' +
-              escapeHtml(d.area_summary || '京都慢遊') +
+              esc(d.area_summary || '京都慢遊') +
               '</h2>' +
               '<p>' +
-              escapeHtml(d.date || '') +
+              esc(d.date || '') +
               ' ' +
-              escapeHtml(d.weekday || '') +
+              esc(d.weekday || '') +
               '</p>' +
               '</div>' +
               '</div>' +
@@ -1488,6 +1703,78 @@
             );
           })
           .join('');
+      }
+
+      function renderSupermarkets() {
+        var list = (state.data && state.data.supermarkets) || [];
+        els.superCount.textContent = String(list.length);
+
+        var filtered = list.filter(function (s) {
+          if (state.superFilter === 'walkable') return s.walkable !== false;
+          if (state.superFilter === 'late_night') return Boolean(s.late_night);
+          if (state.superFilter === 'bulk_buy') return Boolean(s.bulk_buy);
+          return true;
+        });
+
+        if (!filtered.length) {
+          els.superGrid.innerHTML = '<div class="ky-empty">目前篩選條件下沒有符合的周邊超市。</div>';
+          return;
+        }
+
+        els.superGrid.innerHTML = filtered
+          .map(function (s) {
+            var mapLink = safeUrl(s.maps_url);
+            return (
+              '<article class="ky-super-card">' +
+              '<div>' +
+              '<div class="ky-spot-tags">' +
+              (s.tag ? '<span class="ky-badge ky-badge-both">' + esc(s.tag) + '</span>' : '') +
+              (s.area ? '<span class="ky-badge ky-badge-area">' + esc(s.area) + '</span>' : '') +
+              (s.late_night ? '<span class="ky-badge ky-badge-night">🌙 深夜／24H</span>' : '') +
+              '</div>' +
+              '<h3>' +
+              esc(s.name) +
+              '</h3>' +
+              (s.hours ? '<div class="ky-super-hours">🕒 ' + esc(s.hours) + '</div>' : '') +
+              (s.walk_time ? '<div class="ky-meta-row"><span class="ky-meta-pill">🚶 ' + esc(s.walk_time) + '</span></div>' : '') +
+              (s.access
+                ? '<div class="ky-transport">' +
+                  extractTransitChips(s.access) +
+                  '<strong>路線：</strong>' +
+                  esc(s.access) +
+                  '</div>'
+                : '') +
+              (s.dec_notice
+                ? '<div class="ky-dec-alert"><strong>❄️ 冬季／營業提醒：</strong>' + esc(s.dec_notice) + '</div>'
+                : '') +
+              (s.tips ? '<p class="ky-memo">' + esc(s.tips) + '</p>' : '') +
+              '</div>' +
+              (mapLink
+                ? '<div><a class="ky-map-btn" href="' +
+                  esc(mapLink) +
+                  '" target="_blank" rel="noopener noreferrer">📍 Google Maps 導航</a></div>'
+                : '') +
+              '</article>'
+            );
+          })
+          .join('');
+      }
+
+      function getPocketSpots(applySubFilters) {
+        var allSpots = (state.data && state.data.spots) || [];
+        return allSpots.filter(function (s) {
+          if (s.status !== '備案') return false;
+          if (!matchesPhase(s.phase)) return false;
+          if (!applySubFilters) return true;
+          if (state.areaFilter !== 'all' && s.area !== state.areaFilter) return false;
+          if (state.categoryFilter !== 'all' && s.category !== state.categoryFilter) return false;
+          if (state.searchQuery) {
+            var q = state.searchQuery.toLowerCase();
+            var hay = [s.name, s.area, s.category, s.notes, s.dec_notice, s.route_or_access].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
       }
 
       function populatePocketFilters() {
@@ -1505,17 +1792,13 @@
         els.filterArea.innerHTML =
           '<option value="all">全部京都分區</option>' +
           Object.keys(areas)
-            .map(function (a) {
-              return '<option value="' + escapeHtml(a) + '">' + escapeHtml(a) + '</option>';
-            })
+            .map(function (a) { return '<option value="' + esc(a) + '">' + esc(a) + '</option>'; })
             .join('');
 
         els.filterCategory.innerHTML =
           '<option value="all">全部類別</option>' +
           Object.keys(cats)
-            .map(function (c) {
-              return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>';
-            })
+            .map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; })
             .join('');
 
         els.filterArea.value = areas[prevArea] ? prevArea : 'all';
@@ -1524,31 +1807,13 @@
         state.categoryFilter = els.filterCategory.value;
       }
 
-      function getPocketSpots(applySubFilters) {
-        var allSpots = (state.data && state.data.spots) || [];
-        return allSpots.filter(function (s) {
-          if (s.status !== '備案') return false;
-          if (!matchesPhase(s.phase)) return false;
-          if (!applySubFilters) return true;
-          if (state.areaFilter !== 'all' && s.area !== state.areaFilter) return false;
-          if (state.categoryFilter !== 'all' && s.category !== state.categoryFilter) return false;
-          if (state.searchQuery) {
-            var q = state.searchQuery.toLowerCase();
-            var hay = [s.name, s.area, s.category, s.notes, s.dec_notice].join(' ').toLowerCase();
-            if (hay.indexOf(q) === -1) return false;
-          }
-          return true;
-        });
-      }
-
       function renderPocketList() {
         var basePocket = getPocketSpots(false);
         els.pocketCount.textContent = String(basePocket.length);
 
         var filtered = getPocketSpots(true);
         if (!filtered.length) {
-          els.pocketGrid.innerHTML =
-            '<div class="ky-empty">找不到符合篩選條件的備案景點，請調整分區或關鍵字。</div>';
+          els.pocketGrid.innerHTML = '<div class="ky-empty">找不到符合條件的備案或餐廳項目。</div>';
           return;
         }
 
@@ -1561,21 +1826,27 @@
               '<div>' +
               '<div class="ky-spot-tags">' +
               phaseBadgeHtml(s.phase) +
-              (s.area ? '<span class="ky-badge ky-badge-area">' + escapeHtml(s.area) + '</span>' : '') +
-              (s.category ? '<span class="ky-badge ky-badge-cat">' + escapeHtml(s.category) + '</span>' : '') +
+              (s.area ? '<span class="ky-badge ky-badge-area">' + esc(s.area) + '</span>' : '') +
+              (s.category ? '<span class="ky-badge ky-badge-cat">' + esc(s.category) + '</span>' : '') +
               bookingBadgeHtml(s.booking_req) +
               '</div>' +
               '<h3>' +
-              escapeHtml(s.name) +
+              esc(s.name) +
               '</h3>' +
-              (decText
-                ? '<div class="ky-dec-alert"><strong>❄️ 12 月注意：</strong>' + escapeHtml(decText) + '</div>'
+              (s.route_or_access
+                ? '<div class="ky-transport">' +
+                  extractTransitChips(s.route_or_access) +
+                  '<strong>🚌 交通：</strong>' +
+                  esc(s.route_or_access) +
+                  '</div>'
                 : '') +
-              (s.notes ? '<p class="ky-memo">' + escapeHtml(s.notes) + '</p>' : '') +
+              (s.opening_hours ? '<div class="ky-meta-row"><span class="ky-meta-pill">🕒 ' + esc(s.opening_hours) + '</span></div>' : '') +
+              (decText ? '<div class="ky-dec-alert"><strong>❄️ 12 月注意：</strong>' + esc(decText) + '</div>' : '') +
+              (s.notes ? '<p class="ky-memo">' + esc(s.notes) + '</p>' : '') +
               '</div>' +
               (mapLink
                 ? '<div><a class="ky-map-btn" href="' +
-                  escapeHtml(mapLink) +
+                  esc(mapLink) +
                   '" target="_blank" rel="noopener noreferrer">📍 Google Maps 導航</a></div>'
                 : '') +
               '</article>'
@@ -1587,9 +1858,10 @@
       function renderAll() {
         if (!state.data) return;
         els.app.setAttribute('data-phase', state.phase);
-        renderMeta();
+        renderMetaAndPace();
         renderTimetableGrid();
         renderDailyCards();
+        renderSupermarkets();
         populatePocketFilters();
         renderPocketList();
       }
@@ -1608,13 +1880,13 @@
           tab.setAttribute('aria-selected', tab.getAttribute('data-view-tab') === view ? 'true' : 'false');
         });
         els.bottomBtns.forEach(function (btn) {
-          var target = btn.getAttribute('data-bnav');
-          if (target === view) btn.setAttribute('aria-current', 'page');
+          if (btn.getAttribute('data-bnav') === view) btn.setAttribute('aria-current', 'page');
           else btn.removeAttribute('aria-current');
         });
 
         els.panelGrid.classList.toggle('is-active', view === 'grid');
         els.panelCards.classList.toggle('is-active', view === 'cards');
+        els.panelSuper.classList.toggle('is-active', view === 'supermarkets');
         els.panelPocket.classList.toggle('is-active', view === 'pocket');
       }
 
@@ -1622,9 +1894,7 @@
         setView('cards');
         requestAnimationFrame(function () {
           var target = document.getElementById('ky-day-' + dayNum);
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       }
 
@@ -1659,9 +1929,8 @@
               renderAll();
             } else {
               els.statusBar.classList.add('is-offline');
-              els.syncText.textContent = '⚠️ 無法載入行程資料，且本機尚無離線快取。請連線後點擊重新同步。';
-              els.timetableGrid.innerHTML =
-                '<div class="ky-empty">目前無法讀取 data/kyoto-data.json，請確認網路連線後重試。</div>';
+              els.syncText.textContent = '⚠️ 無法載入行程資料，且本機尚無離線快取。';
+              els.timetableGrid.innerHTML = '<div class="ky-empty">目前無法讀取 data/kyoto-data.json，請確認網路連線後重試。</div>';
             }
           })
           .finally(function () {
@@ -1672,33 +1941,33 @@
 
       // Event Listeners
       els.phaseBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setPhase(btn.getAttribute('data-phase-btn'));
-        });
+        btn.addEventListener('click', function () { setPhase(btn.getAttribute('data-phase-btn')); });
       });
 
       els.viewTabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          setView(tab.getAttribute('data-view-tab'));
-        });
+        tab.addEventListener('click', function () { setView(tab.getAttribute('data-view-tab')); });
       });
 
       els.bottomBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var target = btn.getAttribute('data-bnav');
-          if (target === 'top') {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            return;
-          }
-          setView(target);
+          setView(btn.getAttribute('data-bnav'));
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      els.superFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.superFilter = btn.getAttribute('data-super-filter');
+          els.superFilterBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          renderSupermarkets();
         });
       });
 
       els.timetableGrid.addEventListener('click', function (e) {
         var card = e.target.closest('[data-jump-day]');
-        if (!card) return;
-        jumpToDay(card.getAttribute('data-jump-day'));
+        if (card) jumpToDay(card.getAttribute('data-jump-day'));
       });
 
       els.dayStrip.addEventListener('click', function (e) {
@@ -1723,20 +1992,10 @@
         renderPocketList();
       });
 
-      els.refreshBtn.addEventListener('click', function () {
-        loadData(true);
-      });
+      els.refreshBtn.addEventListener('click', function () { loadData(true); });
+      window.addEventListener('offline', function () { state.isOffline = true; updateStatusBar(); });
+      window.addEventListener('online', function () { loadData(true); });
 
-      window.addEventListener('offline', function () {
-        state.isOffline = true;
-        updateStatusBar();
-      });
-
-      window.addEventListener('online', function () {
-        loadData(true);
-      });
-
-      // Boot
       loadData(false);
     })();
   </script>
