@@ -1021,6 +1021,396 @@
       gap: 8px;
     }
 
+    /* =====================================================================
+       View 5: 動漫卡通化消費戰情室 (Anime / Manga RPG Expense Battle Room)
+       ===================================================================== */
+    #kyoto-app .ky-comic-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    #kyoto-app .ky-comic-box {
+      background: #fffdf5;
+      border: 2.5px solid #1e1e1e;
+      border-radius: 10px;
+      box-shadow: 5px 5px 0 #1e1e1e;
+      padding: 16px;
+      position: relative;
+      min-width: 0;
+    }
+
+    #kyoto-app .ky-comic-hero {
+      background: linear-gradient(135deg, #fff5cc 0%, #fffdf5 55%, #e8f7ee 100%);
+      overflow: hidden;
+    }
+
+    #kyoto-app .ky-comic-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    #kyoto-app .ky-comic-mascot-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    #kyoto-app .ky-comic-mascot {
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+      border: 2.5px solid #1e1e1e;
+      border-radius: 50%;
+      background: #ffd54f;
+      box-shadow: 3px 3px 0 #1e1e1e;
+      display: grid;
+      place-items: center;
+    }
+
+    #kyoto-app .ky-comic-rank {
+      display: inline-block;
+      padding: 2px 10px;
+      border: 2px solid #1e1e1e;
+      border-radius: 99px;
+      background: #ff6b6b;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      box-shadow: 2px 2px 0 #1e1e1e;
+    }
+
+    #kyoto-app .ky-comic-total-jpy {
+      font-family: var(--ky-font-serif);
+      font-size: clamp(1.7rem, 4.5vw, 2.45rem);
+      font-weight: 900;
+      color: #1e1e1e;
+      line-height: 1.15;
+      margin: 4px 0 0;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 2px 2px 0 #ffd54f;
+    }
+
+    #kyoto-app .ky-comic-total-twd {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4b5563;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #kyoto-app .ky-comic-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    #kyoto-app .ky-comic-stat {
+      background: #ffffff;
+      border: 2px solid #1e1e1e;
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: 3px 3px 0 #1e1e1e;
+      min-width: 0;
+    }
+
+    #kyoto-app .ky-comic-stat small {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #4b5563;
+    }
+
+    #kyoto-app .ky-comic-stat strong {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #1e1e1e;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    #kyoto-app .ky-rpg-bar-wrap {
+      margin-top: 14px;
+    }
+
+    #kyoto-app .ky-rpg-bar-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #1e1e1e;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
+    #kyoto-app .ky-rpg-bar-track {
+      height: 18px;
+      background: #ffffff;
+      border: 2.5px solid #1e1e1e;
+      border-radius: 99px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    #kyoto-app .ky-rpg-bar-fill {
+      height: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #52c48c,
+        #52c48c 10px,
+        #3eb37a 10px,
+        #3eb37a 20px
+      );
+      border-right: 2px solid #1e1e1e;
+      transition: width 0.35s ease;
+    }
+
+    #kyoto-app .ky-rpg-bar-fill.is-warn {
+      background: repeating-linear-gradient(-45deg, #ffb74d, #ffb74d 10px, #ffa726 10px, #ffa726 20px);
+    }
+
+    #kyoto-app .ky-rpg-bar-fill.is-hot {
+      background: repeating-linear-gradient(-45deg, #ff6b6b, #ff6b6b 10px, #ef5350 10px, #ef5350 20px);
+    }
+
+    /* Live Latest Expense Speech Bubble */
+    #kyoto-app .ky-comic-latest {
+      background: #fff0f0;
+      border: 2.5px solid #1e1e1e;
+      border-radius: 10px;
+      box-shadow: 5px 5px 0 #1e1e1e;
+      padding: 14px 16px;
+    }
+
+    #kyoto-app .ky-comic-boom {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 10px;
+      background: #ffd54f;
+      border: 2px solid #1e1e1e;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #1e1e1e;
+      transform: rotate(-1.5deg);
+      margin-bottom: 8px;
+    }
+
+    #kyoto-app .ky-comic-grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 16px;
+    }
+
+    /* Cartoon Bar Chart */
+    #kyoto-app .ky-chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      min-height: 150px;
+      padding: 14px 6px 4px;
+      overflow-x: auto;
+    }
+
+    #kyoto-app .ky-bar-col {
+      flex: 1 0 42px;
+      max-width: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+    }
+
+    #kyoto-app .ky-bar-val {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #1e1e1e;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    #kyoto-app .ky-bar-stick {
+      width: 100%;
+      min-height: 10px;
+      border: 2px solid #1e1e1e;
+      border-radius: 6px 6px 2px 2px;
+      box-shadow: 2px 2px 0 #1e1e1e;
+      background: #4fc3f7;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    #kyoto-app .ky-bar-col[data-bar-phase="Family"] .ky-bar-stick { background: #ffd54f; }
+    #kyoto-app .ky-bar-col.is-selected .ky-bar-stick { background: #ff6b6b; transform: translateY(-3px); }
+
+    #kyoto-app .ky-bar-day {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #1e1e1e;
+      white-space: nowrap;
+    }
+
+    /* Payment Breakdown Bars */
+    #kyoto-app .ky-pay-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    #kyoto-app .ky-pay-row-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #1e1e1e;
+      margin-bottom: 4px;
+    }
+
+    #kyoto-app .ky-pay-track {
+      height: 12px;
+      background: #f3f4f6;
+      border: 2px solid #1e1e1e;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    #kyoto-app .ky-pay-fill {
+      height: 100%;
+      background: #7c4dff;
+    }
+
+    /* Expense Cards */
+    #kyoto-app .ky-exp-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    #kyoto-app .ky-exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #kyoto-app .ky-exp-card {
+      background: #ffffff;
+      border: 2.5px solid #1e1e1e;
+      border-radius: 10px;
+      box-shadow: 4px 4px 0 #1e1e1e;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    #kyoto-app .ky-exp-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #kyoto-app .ky-exp-title {
+      margin: 4px 0 0;
+      font-family: var(--ky-font-serif);
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: #1e1e1e;
+      overflow-wrap: anywhere;
+    }
+
+    #kyoto-app .ky-exp-price {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    #kyoto-app .ky-exp-jpy {
+      display: block;
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: #d32f2f;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    #kyoto-app .ky-exp-twd {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #4b5563;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #kyoto-app .ky-exp-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    #kyoto-app .ky-cbadge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border: 1.5px solid #1e1e1e;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #1e1e1e;
+      background: #f3f4f6;
+      white-space: nowrap;
+    }
+
+    #kyoto-app .ky-cbadge-pay { background: #e0f2fe; }
+    #kyoto-app .ky-cbadge-tax { background: #fef08a; }
+    #kyoto-app .ky-cbadge-time { background: #ede9fe; font-variant-numeric: tabular-nums; }
+
+    #kyoto-app .ky-tax-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      background: #ffd54f;
+      color: #1e1e1e;
+      border: 2px solid #1e1e1e;
+      border-radius: 6px;
+      box-shadow: 2px 2px 0 #1e1e1e;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    #kyoto-app .ky-tax-link:hover {
+      background: #ffca28;
+      color: #1e1e1e;
+    }
+
+    #kyoto-app .ky-privacy-ribbon {
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 2px dashed #475569;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: #334155;
+      font-weight: 600;
+    }
+
     #kyoto-app .ky-bottom-nav { display: none; }
 
     /* Responsive Mobile (<= 740px) */
@@ -1058,7 +1448,12 @@
 
       #kyoto-app .ky-timetable-grid,
       #kyoto-app .ky-super-grid,
-      #kyoto-app .ky-pocket-grid {
+      #kyoto-app .ky-pocket-grid,
+      #kyoto-app .ky-comic-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      #kyoto-app .ky-comic-stats {
         grid-template-columns: 1fr;
       }
 
@@ -1078,9 +1473,9 @@
         background: var(--ky-ink);
         border-top: 3px solid var(--ky-gold);
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 4px;
-        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 2px;
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
         box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.16);
       }
 
@@ -1090,14 +1485,15 @@
         color: rgba(255, 255, 255, 0.88);
         border-radius: 4px;
         min-height: 52px;
-        padding: 4px 2px;
+        padding: 4px 1px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 2px;
-        font-size: 0.73rem;
+        font-size: 0.68rem;
         font-weight: 700;
+        min-width: 0;
       }
 
       #kyoto-app .ky-bottom-nav button[aria-current="page"] {
@@ -1105,7 +1501,7 @@
         color: var(--ky-ink);
       }
 
-      #kyoto-app .ky-bnav-icon { font-size: 1.05rem; line-height: 1; }
+      #kyoto-app .ky-bnav-icon { font-size: 1rem; line-height: 1; }
     }
 
     @media print {
@@ -1193,6 +1589,9 @@
             <button type="button" role="tab" class="ky-view-tab" data-view-tab="supermarkets" aria-selected="false">
               🛒 周邊超市<span class="ky-count-pill" id="ky-super-count">0</span>
             </button>
+            <button type="button" role="tab" class="ky-view-tab" data-view-tab="expenses" aria-selected="false">
+              🪙 消費戰情<span class="ky-count-pill" id="ky-exp-count">0</span>
+            </button>
             <button type="button" role="tab" class="ky-view-tab" data-view-tab="pocket" aria-selected="false">
               備案＆餐廳<span class="ky-count-pill" id="ky-pocket-count">0</span>
             </button>
@@ -1200,7 +1599,7 @@
         </div>
 
         <div id="ky-pace-banner" class="ky-pace-banner" role="status">
-          <span id="ky-pace-text"><strong>全部 14 天：</strong>前 6 天獨旅高步數深入秘境古道，後 8 天家族輕鬆走直達經典路線。</span>
+          <span id="ky-pace-text"><strong>全部 14 天（12/12–12/25）：</strong>前 6 天獨旅高步數走安全平緩名園與運河，後 8 天家族輕鬆走直達經典路線；全程 100% 大眾運輸、不排危險山徑。</span>
           <span id="ky-pace-steps" class="ky-pace-steps">100% 大眾運輸</span>
         </div>
       </section>
@@ -1234,7 +1633,101 @@
         <div id="ky-super-grid" class="ky-super-grid"></div>
       </section>
 
-      <!-- View 4: 備案口袋清單（機場交通方案＆餐廳評比＆備案景點） -->
+      <!-- View 4: 動漫卡通化消費戰情室 -->
+      <section id="ky-panel-expenses" class="ky-panel" aria-label="動漫卡通化消費戰情室">
+        <div class="ky-comic-wrap">
+          <!-- RPG Hero HUD -->
+          <div class="ky-comic-box ky-comic-hero">
+            <div class="ky-comic-hero-top">
+              <div class="ky-comic-mascot-row">
+                <div class="ky-comic-mascot" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="46" height="46">
+                    <circle cx="32" cy="34" r="22" fill="#fff8e1" stroke="#1e1e1e" stroke-width="3"/>
+                    <path d="M14 24 L20 10 L28 20 Z" fill="#ff8a65" stroke="#1e1e1e" stroke-width="2.5"/>
+                    <path d="M50 24 L44 10 L36 20 Z" fill="#ff8a65" stroke="#1e1e1e" stroke-width="2.5"/>
+                    <circle cx="24" cy="33" r="3.2" fill="#1e1e1e"/>
+                    <circle cx="40" cy="33" r="3.2" fill="#1e1e1e"/>
+                    <circle cx="19" cy="38" r="3.5" fill="#ffab91"/>
+                    <circle cx="45" cy="38" r="3.5" fill="#ffab91"/>
+                    <path d="M27 40 Q32 45 37 40" fill="none" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <span id="ky-exp-rank" class="ky-comic-rank">LV.1 京都消費探險家 🍡</span>
+                  <div id="ky-exp-total-jpy" class="ky-comic-total-jpy">¥0</div>
+                  <div id="ky-exp-total-twd" class="ky-comic-total-twd">約 NT$0（匯率 0.21）</div>
+                </div>
+              </div>
+              <div id="ky-exp-sync-badge" class="ky-cbadge ky-cbadge-time">同步中…</div>
+            </div>
+
+            <div class="ky-comic-stats">
+              <div class="ky-comic-stat">
+                <small>🥾 獨旅累積 (Day 1–6)</small>
+                <strong id="ky-exp-solo-jpy">¥0</strong>
+              </div>
+              <div class="ky-comic-stat">
+                <small>👨‍👩‍👧‍👦 家族累積 (Day 7–14)</small>
+                <strong id="ky-exp-family-jpy">¥0</strong>
+              </div>
+              <div class="ky-comic-stat">
+                <small>🧾 已登錄筆數</small>
+                <strong id="ky-exp-items-count">0 筆</strong>
+              </div>
+            </div>
+
+            <div class="ky-rpg-bar-wrap">
+              <div class="ky-rpg-bar-label">
+                <span>⚡ 旅費能量條（預算進度）</span>
+                <span id="ky-rpg-pct">0%</span>
+              </div>
+              <div class="ky-rpg-bar-track">
+                <div id="ky-rpg-fill" class="ky-rpg-bar-fill" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Latest Instant Expense Manga Flash -->
+          <div id="ky-exp-latest" class="ky-comic-latest" hidden></div>
+
+          <!-- Daily Cartoon Chart + Payment Breakdown -->
+          <div class="ky-comic-grid-2">
+            <div class="ky-comic-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <strong>📊 每日消費柱狀圖（點柱子篩選單日）</strong>
+                <button type="button" id="ky-exp-clear-day" class="ky-chip-btn" hidden>顯示全部日期</button>
+              </div>
+              <div id="ky-exp-chart" class="ky-chart-bars"></div>
+            </div>
+            <div class="ky-comic-box">
+              <strong>💳 現金／信用卡別累積戰力</strong>
+              <div id="ky-exp-payments" class="ky-pay-list"></div>
+            </div>
+          </div>
+
+          <!-- Filters + Daily Expense Cards -->
+          <div class="ky-comic-box">
+            <div class="ky-exp-filters">
+              <select id="ky-exp-filter-pay" class="ky-select" aria-label="依現金或信用卡卡別篩選">
+                <option value="all">全部付款方式／卡別</option>
+              </select>
+              <select id="ky-exp-filter-tax" class="ky-select" aria-label="依退稅狀態篩選">
+                <option value="all">全部（含未退稅）</option>
+                <option value="taxfree">僅顯示有退稅項目</option>
+              </select>
+              <input id="ky-exp-filter-search" class="ky-search" type="search" placeholder="搜尋店名、地點、退稅平台…" aria-label="搜尋消費紀錄">
+            </div>
+          </div>
+
+          <div id="ky-exp-list" class="ky-exp-list"></div>
+
+          <div id="ky-exp-privacy" class="ky-privacy-ribbon">
+            🔒 隱私保護：本頁僅公開呈現逐日摘要與累積金額；單張收據品項明細與收據原圖僅留存於私人 Google Sheet <code>05_Expenses</code> 內查閱。
+          </div>
+        </div>
+      </section>
+
+      <!-- View 5: 備案口袋清單（機場交通方案＆餐廳評比＆備案景點） -->
       <section id="ky-panel-pocket" class="ky-panel" aria-label="備案口袋與機場餐廳清單">
         <div class="ky-pocket-bar">
           <select id="ky-filter-area" class="ky-select" aria-label="依京都分區篩選">
@@ -1250,11 +1743,11 @@
 
       <footer class="ky-footer">
         <span>2027 京都冬日旅行手帳 · travel.itigre.com</span>
-        <span>資料來源：Google Sheets 自動同步（白名單隔離 04_Private）</span>
+        <span>資料來源：Google Sheets 自動同步（白名單隔離 04_Private 與收據原圖）</span>
       </footer>
     </main>
 
-    <!-- Mobile Fixed Bottom Navigation -->
+    <!-- Mobile Fixed Bottom Navigation (5 Tabs) -->
     <nav class="ky-bottom-nav" aria-label="手機底部導覽">
       <button type="button" data-bnav="grid" aria-current="page">
         <span class="ky-bnav-icon" aria-hidden="true">📅</span>
@@ -1262,15 +1755,19 @@
       </button>
       <button type="button" data-bnav="cards">
         <span class="ky-bnav-icon" aria-hidden="true">🚌</span>
-        <span>逐日動線</span>
+        <span>逐日</span>
       </button>
       <button type="button" data-bnav="supermarkets">
         <span class="ky-bnav-icon" aria-hidden="true">🛒</span>
-        <span>周邊超市</span>
+        <span>超市</span>
+      </button>
+      <button type="button" data-bnav="expenses">
+        <span class="ky-bnav-icon" aria-hidden="true">🪙</span>
+        <span>消費</span>
       </button>
       <button type="button" data-bnav="pocket">
         <span class="ky-bnav-icon" aria-hidden="true">🎒</span>
-        <span>備案餐廳</span>
+        <span>備案</span>
       </button>
     </nav>
   </div>
@@ -1280,13 +1777,20 @@
       'use strict';
 
       var DATA_URL = './data/kyoto-data.json';
+      var EXP_URL = './data/kyoto-expenses.json';
       var CACHE_KEY = 'kyoto_2027_trip_cache_v2';
+      var EXP_CACHE_KEY = 'kyoto_2027_expenses_cache_v1';
 
       var state = {
         data: null,
+        expenses: null,
         phase: 'all', // 'all' | 'solo' | 'family'
-        view: 'grid', // 'grid' | 'cards' | 'supermarkets' | 'pocket'
+        view: 'grid', // 'grid' | 'cards' | 'supermarkets' | 'expenses' | 'pocket'
         superFilter: 'all', // 'all' | 'walkable' | 'late_night' | 'bulk_buy'
+        expDayFilter: 'all',
+        expPayFilter: 'all',
+        expTaxFilter: 'all',
+        expSearch: '',
         areaFilter: 'all',
         categoryFilter: 'all',
         searchQuery: '',
@@ -1311,15 +1815,34 @@
         paceText: document.getElementById('ky-pace-text'),
         paceSteps: document.getElementById('ky-pace-steps'),
         superCount: document.getElementById('ky-super-count'),
+        expCount: document.getElementById('ky-exp-count'),
         pocketCount: document.getElementById('ky-pocket-count'),
         panelGrid: document.getElementById('ky-panel-grid'),
         panelCards: document.getElementById('ky-panel-cards'),
         panelSuper: document.getElementById('ky-panel-supermarkets'),
+        panelExp: document.getElementById('ky-panel-expenses'),
         panelPocket: document.getElementById('ky-panel-pocket'),
         timetableGrid: document.getElementById('ky-timetable-grid'),
         dayStrip: document.getElementById('ky-day-strip'),
         dayList: document.getElementById('ky-day-list'),
         superGrid: document.getElementById('ky-super-grid'),
+        expRank: document.getElementById('ky-exp-rank'),
+        expTotalJpy: document.getElementById('ky-exp-total-jpy'),
+        expTotalTwd: document.getElementById('ky-exp-total-twd'),
+        expSyncBadge: document.getElementById('ky-exp-sync-badge'),
+        expSoloJpy: document.getElementById('ky-exp-solo-jpy'),
+        expFamilyJpy: document.getElementById('ky-exp-family-jpy'),
+        expItemsCount: document.getElementById('ky-exp-items-count'),
+        rpgPct: document.getElementById('ky-rpg-pct'),
+        rpgFill: document.getElementById('ky-rpg-fill'),
+        expLatest: document.getElementById('ky-exp-latest'),
+        expChart: document.getElementById('ky-exp-chart'),
+        expClearDay: document.getElementById('ky-exp-clear-day'),
+        expPayments: document.getElementById('ky-exp-payments'),
+        expFilterPay: document.getElementById('ky-exp-filter-pay'),
+        expFilterTax: document.getElementById('ky-exp-filter-tax'),
+        expFilterSearch: document.getElementById('ky-exp-filter-search'),
+        expList: document.getElementById('ky-exp-list'),
         filterArea: document.getElementById('ky-filter-area'),
         filterCategory: document.getElementById('ky-filter-category'),
         filterSearch: document.getElementById('ky-filter-search'),
@@ -1864,6 +2387,260 @@
         renderSupermarkets();
         populatePocketFilters();
         renderPocketList();
+        renderExpenses();
+      }
+
+      function fmtJpy(n) {
+        return '¥' + Math.round(Number(n) || 0).toLocaleString('en-US');
+      }
+
+      function fmtTwd(n) {
+        return 'NT$' + Math.round(Number(n) || 0).toLocaleString('en-US');
+      }
+
+      function getAnimeRank(totalJpy) {
+        if (totalJpy >= 300000) return 'LV.5 藥妝退稅大魔王 🛍️';
+        if (totalJpy >= 180000) return 'LV.4 京都伴手禮勇者 🎁';
+        if (totalJpy >= 80000) return 'LV.3 京都美食獵人 🥩';
+        if (totalJpy >= 25000) return 'LV.2 抹茶散步旅人 🍵';
+        return 'LV.1 剛抵京都暖身中 🍡';
+      }
+
+      function renderExpenses() {
+        var exp = state.expenses;
+        if (!exp) return;
+
+        var meta = exp.meta || {};
+        var rate = Number(meta.jpy_to_twd_rate) || 0.21;
+        var budgets = meta.budgets_jpy || { solo: 150000, family: 350000, total: 500000 };
+        var allItems = exp.items || [];
+
+        // 依頂部 Solo / Family / All 視角同步篩選
+        var phaseItems = allItems.filter(function (it) {
+          if (state.phase === 'all') return true;
+          return String(it.phase || '').toLowerCase() === state.phase;
+        });
+
+        els.expCount.textContent = String(phaseItems.length);
+
+        var totalJpy = 0;
+        var soloJpy = 0;
+        var familyJpy = 0;
+        var payMap = {};
+        var dayMap = {};
+
+        allItems.forEach(function (it) {
+          var amt = Number(it.amount_jpy) || 0;
+          if (String(it.phase || '').toLowerCase() === 'solo') soloJpy += amt;
+          else familyJpy += amt;
+        });
+
+        phaseItems.forEach(function (it) {
+          var amt = Number(it.amount_jpy) || 0;
+          totalJpy += amt;
+          var pm = it.payment_method || '現金';
+          payMap[pm] = (payMap[pm] || 0) + amt;
+          var dk = it.date || '未指定';
+          if (!dayMap[dk]) {
+            dayMap[dk] = { day: it.day, date: it.date, phase: it.phase, total_jpy: 0 };
+          }
+          dayMap[dk].total_jpy += amt;
+        });
+
+        var totalTwd = Math.round(totalJpy * rate);
+        var activeBudget =
+          state.phase === 'solo' ? budgets.solo : state.phase === 'family' ? budgets.family : budgets.total;
+        var pct = activeBudget > 0 ? Math.min(100, Math.round((totalJpy / activeBudget) * 100)) : 0;
+
+        els.expRank.textContent = getAnimeRank(totalJpy);
+        els.expTotalJpy.textContent = fmtJpy(totalJpy);
+        els.expTotalTwd.textContent =
+          '約 ' + fmtTwd(totalTwd) + '（匯率 ' + rate + '｜預算 ' + fmtJpy(activeBudget) + '）';
+        els.expSyncBadge.textContent =
+          (meta.is_demo_sample ? '🧪 範例預覽｜' : '⚡ 即時同步｜') + (meta.updated_at_display || '');
+        els.expSoloJpy.textContent = fmtJpy(soloJpy);
+        els.expFamilyJpy.textContent = fmtJpy(familyJpy);
+        els.expItemsCount.textContent = phaseItems.length + ' 筆';
+        els.rpgPct.textContent = pct + '%（' + fmtJpy(totalJpy) + ' / ' + fmtJpy(activeBudget) + '）';
+        els.rpgFill.style.width = pct + '%';
+        els.rpgFill.classList.toggle('is-warn', pct >= 65 && pct < 90);
+        els.rpgFill.classList.toggle('is-hot', pct >= 90);
+
+        // 最新一筆漫畫快報
+        if (phaseItems.length > 0) {
+          var latest = phaseItems[0];
+          var latestTaxLink = safeUrl(latest.tax_free_url);
+          els.expLatest.hidden = false;
+          els.expLatest.innerHTML =
+            '<div class="ky-comic-boom">💥 JUST BOUGHT! 最新一筆即時消費</div>' +
+            '<div class="ky-exp-top">' +
+            '<div>' +
+            '<div class="ky-exp-badges">' +
+            '<span class="ky-cbadge ky-cbadge-time">🕒 ' +
+            esc((latest.day ? 'Day ' + String(latest.day).padStart(2, '0') + ' · ' : '') + (latest.date || '') + ' ' + (latest.time || '')) +
+            '</span>' +
+            '<span class="ky-cbadge">📍 ' + esc(latest.area || '京都') + '</span>' +
+            '<span class="ky-cbadge ky-cbadge-pay">💳 ' + esc(latest.payment_method || '現金') + '</span>' +
+            '</div>' +
+            '<h3 class="ky-exp-title">' + esc(latest.store) + '</h3>' +
+            '</div>' +
+            '<div class="ky-exp-price">' +
+            '<span class="ky-exp-jpy">' + fmtJpy(latest.amount_jpy) + '</span>' +
+            '<span class="ky-exp-twd">≈ ' + fmtTwd(latest.amount_twd || Math.round(latest.amount_jpy * rate)) + '</span>' +
+            '</div>' +
+            '</div>' +
+            (latest.tax_free_platform
+              ? '<div class="ky-exp-badges" style="margin-top:8px">' +
+                '<span class="ky-cbadge ky-cbadge-tax">🏷️ 退稅：' + esc(latest.tax_free_platform) + '</span>' +
+                (latestTaxLink
+                  ? '<a class="ky-tax-link" href="' + esc(latestTaxLink) + '" target="_blank" rel="noopener noreferrer">開啟 ' + esc(latest.tax_free_platform) + ' ↗</a>'
+                  : '') +
+                '</div>'
+              : '');
+        } else {
+          els.expLatest.hidden = true;
+        }
+
+        // 每日消費卡通柱狀圖
+        var dayKeys = Object.keys(dayMap).sort();
+        if (!dayKeys.length) {
+          els.expChart.innerHTML = '<div class="ky-empty" style="width:100%">尚無消費紀錄，用手機 Gemini 拍收據即可開始累積！</div>';
+        } else {
+          var maxDayJpy = Math.max.apply(
+            null,
+            dayKeys.map(function (k) { return dayMap[k].total_jpy; })
+          );
+          els.expChart.innerHTML = dayKeys
+            .map(function (k) {
+              var d = dayMap[k];
+              var h = maxDayJpy > 0 ? Math.max(14, Math.round((d.total_jpy / maxDayJpy) * 96)) : 14;
+              var selected = state.expDayFilter === k;
+              var label = d.day ? 'D' + String(d.day).padStart(2, '0') : (d.date || '').slice(5);
+              return (
+                '<button type="button" class="ky-bar-col' + (selected ? ' is-selected' : '') + '" data-exp-day="' + esc(k) + '" data-bar-phase="' + esc(d.phase) + '" title="' + esc(k) + ' ' + fmtJpy(d.total_jpy) + '">' +
+                '<span class="ky-bar-val">' + Math.round(d.total_jpy / 1000) + 'k</span>' +
+                '<span class="ky-bar-stick" style="height:' + h + 'px"></span>' +
+                '<span class="ky-bar-day">' + esc(label) + '</span>' +
+                '</button>'
+              );
+            })
+            .join('');
+        }
+        els.expClearDay.hidden = state.expDayFilter === 'all';
+
+        // 付款卡別／現金戰力條
+        var payKeys = Object.keys(payMap).sort(function (a, b) { return payMap[b] - payMap[a]; });
+        if (!payKeys.length) {
+          els.expPayments.innerHTML = '<div class="ky-memo">尚無付款統計</div>';
+        } else {
+          var payColors = ['#ff6b6b', '#4fc3f7', '#52c48c', '#ffb74d', '#ab47bc'];
+          els.expPayments.innerHTML = payKeys
+            .map(function (pm, idx) {
+              var amt = payMap[pm];
+              var pPct = totalJpy > 0 ? Math.max(4, Math.round((amt / totalJpy) * 100)) : 0;
+              return (
+                '<div>' +
+                '<div class="ky-pay-row-top"><span>' + esc(pm) + '</span><span>' + fmtJpy(amt) + ' (' + pPct + '%)</span></div>' +
+                '<div class="ky-pay-track"><div class="ky-pay-fill" style="width:' + pPct + '%;background:' + payColors[idx % payColors.length] + '"></div></div>' +
+                '</div>'
+              );
+            })
+            .join('');
+        }
+
+        // 更新卡別篩選下拉選單
+        var prevPay = state.expPayFilter;
+        els.expFilterPay.innerHTML =
+          '<option value="all">全部付款方式／卡別</option>' +
+          payKeys.map(function (pm) { return '<option value="' + esc(pm) + '">' + esc(pm) + '</option>'; }).join('');
+        els.expFilterPay.value = payMap[prevPay] ? prevPay : 'all';
+        state.expPayFilter = els.expFilterPay.value;
+
+        // 逐日明細卡片（公開摘要）
+        var filtered = phaseItems.filter(function (it) {
+          if (state.expDayFilter !== 'all' && (it.date || '未指定') !== state.expDayFilter) return false;
+          if (state.expPayFilter !== 'all' && (it.payment_method || '現金') !== state.expPayFilter) return false;
+          if (state.expTaxFilter === 'taxfree' && !it.tax_free_platform) return false;
+          if (state.expSearch) {
+            var q = state.expSearch.toLowerCase();
+            var hay = [it.date, it.area, it.store, it.category, it.payment_method, it.tax_free_platform].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          els.expList.innerHTML = '<div class="ky-empty">目前篩選條件下沒有符合的消費紀錄。</div>';
+          return;
+        }
+
+        els.expList.innerHTML = filtered
+          .map(function (it) {
+            var taxLink = safeUrl(it.tax_free_url);
+            return (
+              '<article class="ky-exp-card">' +
+              '<div class="ky-exp-top">' +
+              '<div>' +
+              '<div class="ky-exp-badges">' +
+              '<span class="ky-cbadge ky-cbadge-time">📅 ' +
+              esc((it.day ? 'Day ' + String(it.day).padStart(2, '0') + ' · ' : '') + (it.date || '') + (it.time ? ' ' + it.time : '')) +
+              '</span>' +
+              phaseBadgeHtml(it.phase) +
+              '<span class="ky-cbadge">📍 ' + esc(it.area || '京都') + '</span>' +
+              (it.category ? '<span class="ky-cbadge">' + esc(it.category) + '</span>' : '') +
+              '</div>' +
+              '<h3 class="ky-exp-title">' + esc(it.store) + '</h3>' +
+              '</div>' +
+              '<div class="ky-exp-price">' +
+              '<span class="ky-exp-jpy">' + fmtJpy(it.amount_jpy) + '</span>' +
+              '<span class="ky-exp-twd">≈ ' + fmtTwd(it.amount_twd || Math.round(it.amount_jpy * rate)) + '</span>' +
+              '</div>' +
+              '</div>' +
+              '<div class="ky-exp-badges">' +
+              '<span class="ky-cbadge ky-cbadge-pay">💳 ' + esc(it.payment_method || '現金') + '</span>' +
+              (it.tax_free_platform
+                ? '<span class="ky-cbadge ky-cbadge-tax">🏷️ 退稅：' + esc(it.tax_free_platform) + '</span>'
+                : '<span class="ky-cbadge">未退稅</span>') +
+              (taxLink
+                ? '<a class="ky-tax-link" href="' + esc(taxLink) + '" target="_blank" rel="noopener noreferrer">🔗 開啟 ' + esc(it.tax_free_platform || '退稅平台') + '</a>'
+                : '') +
+              '</div>' +
+              '</article>'
+            );
+          })
+          .join('');
+      }
+
+      function loadExpenses(forceNetwork) {
+        var cached = null;
+        try {
+          var raw = localStorage.getItem(EXP_CACHE_KEY);
+          if (raw) cached = JSON.parse(raw);
+        } catch (e) {}
+
+        if (cached && cached.data && !forceNetwork) {
+          state.expenses = cached.data;
+          renderExpenses();
+        }
+
+        fetch(EXP_URL + '?v=' + Date.now(), { cache: 'no-store' })
+          .then(function (resp) {
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            return resp.json();
+          })
+          .then(function (json) {
+            state.expenses = json;
+            try {
+              localStorage.setItem(EXP_CACHE_KEY, JSON.stringify({ data: json, cachedAt: Date.now() }));
+            } catch (e) {}
+            renderExpenses();
+          })
+          .catch(function () {
+            if (cached && cached.data) {
+              state.expenses = cached.data;
+              renderExpenses();
+            }
+          });
       }
 
       function setPhase(phase) {
@@ -1887,6 +2664,7 @@
         els.panelGrid.classList.toggle('is-active', view === 'grid');
         els.panelCards.classList.toggle('is-active', view === 'cards');
         els.panelSuper.classList.toggle('is-active', view === 'supermarkets');
+        els.panelExp.classList.toggle('is-active', view === 'expenses');
         els.panelPocket.classList.toggle('is-active', view === 'pocket');
       }
 
@@ -1965,6 +2743,34 @@
         });
       });
 
+      els.expChart.addEventListener('click', function (e) {
+        var bar = e.target.closest('[data-exp-day]');
+        if (!bar) return;
+        var dk = bar.getAttribute('data-exp-day');
+        state.expDayFilter = state.expDayFilter === dk ? 'all' : dk;
+        renderExpenses();
+      });
+
+      els.expClearDay.addEventListener('click', function () {
+        state.expDayFilter = 'all';
+        renderExpenses();
+      });
+
+      els.expFilterPay.addEventListener('change', function () {
+        state.expPayFilter = els.expFilterPay.value;
+        renderExpenses();
+      });
+
+      els.expFilterTax.addEventListener('change', function () {
+        state.expTaxFilter = els.expFilterTax.value;
+        renderExpenses();
+      });
+
+      els.expFilterSearch.addEventListener('input', function () {
+        state.expSearch = els.expFilterSearch.value.trim();
+        renderExpenses();
+      });
+
       els.timetableGrid.addEventListener('click', function (e) {
         var card = e.target.closest('[data-jump-day]');
         if (card) jumpToDay(card.getAttribute('data-jump-day'));
@@ -1992,11 +2798,21 @@
         renderPocketList();
       });
 
-      els.refreshBtn.addEventListener('click', function () { loadData(true); });
+      els.refreshBtn.addEventListener('click', function () {
+        loadData(true);
+        loadExpenses(true);
+      });
       window.addEventListener('offline', function () { state.isOffline = true; updateStatusBar(); });
-      window.addEventListener('online', function () { loadData(true); });
+      window.addEventListener('online', function () {
+        loadData(true);
+        loadExpenses(true);
+      });
 
+      if (window.location.hash === '#expenses') {
+        setView('expenses');
+      }
       loadData(false);
+      loadExpenses(false);
     })();
   </script>
 </body>
