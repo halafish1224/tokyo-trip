@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "updated_at": "2026-12-30T05:10:00.000Z",
+    "updated_at_display": "2026-12-30 13:10 (UTC+8)",
+    "jpy_to_twd_rate": 0.21,
+    "budgets_jpy": {
+      "solo": 150000,
+      "family": 350000,
+      "total": 500000
+    },
+    "is_demo_sample": true,
+    "privacy_note": "公開網頁僅呈現消費摘要與累積統計；詳細購買品項與收據原圖僅留存於私人 Google Sheet 05_Expenses。"
+  },
+  "summary": {
+    "count": 8,
+    "total_jpy": 78450,
+    "total_twd": 16475,
+    "solo_jpy": 18250,
+    "family_jpy": 60200,
+    "latest_item": {
+      "id": "EXP-008",
+      "day": 11,
+      "date": "2027-12-22",
+      "time": "16:40",
+      "phase": "Family",
+      "area": "洛中",
+      "store": "大丸京都店 藥妝＆伴手禮櫃位",
+      "category": "藥妝購物",
+      "amount_jpy": 26800,
+      "amount_twd": 5628,
+      "payment_method": "信用卡（日幣回饋卡）",
+      "tax_free_platform": "PIE VAT",
+      "tax_free_url": "https://www.pievat.com/"
+    },
+    "daily_totals": [
+      { "day": 1, "date": "2027-12-12", "phase": "Solo", "total_jpy": 5450, "total_twd": 1145, "count": 2 },
+      { "day": 2, "date": "2027-12-13", "phase": "Solo", "total_jpy": 3200, "total_twd": 672, "count": 1 },
+      { "day": 4, "date": "2027-12-15", "phase": "Solo", "total_jpy": 9600, "total_twd": 2016, "count": 1 },
+      { "day": 8, "date": "2027-12-19", "phase": "Family", "total_jpy": 11400, "total_twd": 2394, "count": 1 },
+      { "day": 10, "date": "2027-12-21", "phase": "Family", "total_jpy": 22000, "total_twd": 4620, "count": 2 },
+      { "day": 11, "date": "2027-12-22", "phase": "Family", "total_jpy": 26800, "total_twd": 5628, "count": 1 }
+    ],
+    "by_payment": [
+      { "method": "信用卡（日幣回饋卡）", "total_jpy": 58400, "total_twd": 12264 },
+      { "method": "現金", "total_jpy": 16250, "total_twd": 3413 },
+      { "method": "ICOCA / Suica", "total_jpy": 3800, "total_twd": 798 }
+    ]
+  },
+  "items": [
+    {
+      "id": "EXP-008",
+      "day": 11,
+      "date": "2027-12-22",
+      "time": "16:40",
+      "phase": "Family",
+      "area": "洛中",
+      "store": "大丸京都店 藥妝＆伴手禮櫃位",
+      "category": "藥妝購物",
+      "amount_jpy": 26800,
+      "amount_twd": 5628,
+      "payment_method": "信用卡（日幣回饋卡）",
+      "tax_free_platform": "PIE VAT",
+      "tax_free_url": "https://www.pievat.com/"
+    },
+    {
+      "id": "EXP-007",
+      "day": 10,
+      "date": "2027-12-21",
+      "time": "13:20",
+      "phase": "Family",
+      "area": "京都車站",
+      "store": "敘敘苑 JR京都伊勢丹店",
+      "category": "餐飲美食",
+      "amount_jpy": 18500,
+      "amount_twd": 3885,
+      "payment_method": "信用卡（日幣回饋卡）",
+      "tax_free_platform": "",
+      "tax_free_url": ""
+    },
+    {
+      "id": "EXP-006",
+      "day": 10,
+      "date": "2027-12-21",
+      "time": "10:15",
+      "phase": "Family",
+      "area": "洛南・伏見",
+      "store": "東寺「終い弘法」年末市集攤販",
+      "category": "伴手禮",
+      "amount_jpy": 3500,
+      "amount_twd": 735,
+      "payment_method": "現金",
+      "tax_free_platform": "",
+      "tax_free_url": ""
+    },
+    {
+      "id": "EXP-005",
+      "day": 8,
+      "date": "2027-12-19",
+      "time": "14:50",
+      "phase": "Family",
+      "area": "洛東",
+      "store": "清水坂 茶寮＆八橋伴手禮",
+      "category": "伴手禮",
+      "amount_jpy": 11400,
+      "amount_twd": 2394,
+      "payment_method": "現金",
+      "tax_free_platform": "店內直接免稅",
+      "tax_free_url": ""
+    },
+    {
+      "id": "EXP-004",
+      "day": 4,
+      "date": "2027-12-15",
+      "time": "15:10",
+      "phase": "Solo",
+      "area": "洛東",
+      "store": "岡崎蔦屋書店＆京都工藝選物",
+      "category": "伴手禮",
+      "amount_jpy": 9600,
+      "amount_twd": 2016,
+      "payment_method": "信用卡（日幣回饋卡）",
+      "tax_free_platform": "Global Blue",
+      "tax_free_url": "https://www.globalblue.com/"
+    },
+    {
+      "id": "EXP-003",
+      "day": 2,
+      "date": "2027-12-13",
+      "time": "12:30",
+      "phase": "Solo",
+      "area": "洛北",
+      "store": "一乘寺拉麵＆圓光寺拜觀料",
+      "category": "餐飲美食",
+      "amount_jpy": 3200,
+      "amount_twd": 672,
+      "payment_method": "現金",
+      "tax_free_platform": "",
+      "tax_free_url": ""
+    },
+    {
+      "id": "EXP-002",
+      "day": 1,
+      "date": "2027-12-12",
+      "time": "20:15",
+      "phase": "Solo",
+      "area": "二條城南周邊",
+      "store": "西友 三條店（礦泉水與草莓）",
+      "category": "超市補給",
+      "amount_jpy": 1650,
+      "amount_twd": 347,
+      "payment_method": "現金",
+      "tax_free_platform": "",
+      "tax_free_url": ""
+    },
+    {
+      "id": "EXP-001",
+      "day": 1,
+      "date": "2027-12-12",
+      "time": "16:30",
+      "phase": "Solo",
+      "area": "關西機場",
+      "store": "JR 西日本 HARUKA＆ICOCA 儲值",
+      "category": "交通票券",
+      "amount_jpy": 3800,
+      "amount_twd": 798,
+      "payment_method": "ICOCA / Suica",
+      "tax_free_platform": "",
+      "tax_free_url": ""
+    }
+  ]
+}
